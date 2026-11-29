@@ -77,7 +77,7 @@ ADRs reconciled:
 | ADR-004 (Storage) | No new storage category; structured core only | No conflict |
 | ADR-005 (Retrieval) | Vector-only implementation still open (§9) — reconciled, not resolved, here | **Open, reported** |
 | ADR-006 (Async/Outbox) | Work Item/executor reused for generation (§11) | No conflict |
-| ADR-007 (Deployment) | Single-node MVP unaffected | No conflict |
+| ADR-007 (Deployment) | Single-node MVP unaffected *(as of 2026-09-12; superseded by ADR-013/ADR-014 — production has run two Fly machines since 2026-10-10, verdict unchanged)* | No conflict |
 | ADR-008 (API Governance) | New API surface defined progressively as code (§14), no new ADR needed unless an architecturally significant decision emerges | No conflict |
 | ADR-009 (Agent/Project) | Agent = Project Workspace preserved exactly | No conflict |
 | ADR-010 (Auth) | Every new route requires the existing `get_current_user_id` | No conflict |
