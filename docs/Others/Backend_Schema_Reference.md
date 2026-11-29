@@ -139,7 +139,7 @@ Beyond application-level query filtering, every tenant-owned table carries a Pos
 
 ## 7. Migration History
 
-Schema changes are owned by Alembic (`backend/alembic/versions/`), 14 revisions as of 2026-10-09:
+Schema changes are owned by Alembic (`backend/alembic/versions/`), 15 revisions as of 2026-11-29 (single head, `0d3469b21177`); it was 14 as of 2026-10-09. The chain is linear — each row revises the one above it.
 
 | Revision | Summary |
 |---|---|
@@ -157,6 +157,7 @@ Schema changes are owned by Alembic (`backend/alembic/versions/`), 14 revisions 
 | `e0316c6e0352` | Add `password_reset_tokens` table |
 | `1791af381140` | Add email verification (`email_verification_tokens`, `users.email_verified`) |
 | `e3b0a1ae4624` | Add indexes on high-traffic query paths (the 2026-09-21/09-30 index audits of §5) |
+| `0d3469b21177` | Bound `messages.content` (40,000 chars) and `knowledge_chunks.content` (10,000 chars) with `NOT VALID` CHECK constraints on Postgres — defense in depth, since the executor's AI-reply path writes `messages.content` without passing the API schema |
 
 Local/test SQLite databases do not run these migrations; they bootstrap via `init_db()`'s `create_all()` plus the dialect-branched lexical-index setup described in §3.4. The two paths are kept deliberately parallel, not DRY against each other, since they serve different purposes (ephemeral dev/test bootstrap vs. real schema evolution).
 

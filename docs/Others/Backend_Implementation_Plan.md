@@ -114,7 +114,7 @@ Applied against the workspace sketch reviewed in Step 2, to stay traceable to `0
 
 ---
 
-## 6. What Slice 2 Will Need (forward note, not started)
+## 6. What Slice 2 Needed (forward note — Slice 2 has since shipped; retained as the original scope note)
 
 Reference-document and writing-style-document upload, when scoped: `app/ai/providers/` (Provider Abstraction, ADR-002), `app/workers/work_items.py` (outbox dispatcher, ADR-006), `modules/knowledge/`, `modules/author_profile/`. Recorded here so Slice 1 scaffolding doesn't need to be reshaped to accommodate them — the module/layer pattern established in Section 3 already generalizes.
 

@@ -117,7 +117,7 @@ Production runs on three managed platforms, confirmed directly against `backend/
 
 * **Backend — Fly.io.** A single Fly machine (`backend/fly.toml`: `min_machines_running = 1`, `auto_stop_machines = "off"`). This is deliberate, not an oversight: the in-process Work Item executor (§7) must keep polling continuously even with no incoming HTTP traffic, so the machine cannot be allowed to idle-stop the way a purely stateless API could.
 * **Frontend — Vercel.**
-* **Database — Neon PostgreSQL**, with Row-Level Security enforced via a restricted application role (§5) and schema owned by Alembic (14 revisions as of 2026-10-09; see [Backend_Schema_Reference.md](Backend_Schema_Reference.md) §7).
+* **Database — Neon PostgreSQL**, with Row-Level Security enforced via a restricted application role (§5) and schema owned by Alembic (15 revisions as of 2026-11-29, head `0d3469b21177`; it was 14 as of 2026-10-09 — see [Backend_Schema_Reference.md](Backend_Schema_Reference.md) §7 for the full history).
 
 ---
 
