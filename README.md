@@ -111,6 +111,9 @@ npm run test
 npm run build
 ```
 
+From the repository root, `npm run e2e` runs the self-contained hermetic browser suite.
+Use `npm run e2e:manual` for the full suite against a separately running, seeded backend.
+
 ## Documentation
 
 The workspace includes product and engineering documentation under `docs/`, including architecture, requirements, and workflow references. These are useful if you want to understand the application design, historical decisions, and the intended behavior behind the current product surface.

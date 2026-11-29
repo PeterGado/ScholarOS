@@ -41,6 +41,7 @@ dev = [
 # collection correct regardless of invocation directory, and gives CI/local runs one place to
 # add markers or warning filters later instead of inventing per-invocation flags.
 testpaths = ["tests"]
+filterwarnings = ["error"]
 
 [build-system]
 requires = ["hatchling"]

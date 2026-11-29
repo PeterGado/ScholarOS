@@ -1,13 +1,12 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /** Stage 9 (Full browser E2E validation) - drives the real app against a real backend.
- * The backend must already be running (see docs/Frontend_Implementation_Plan.md Sec5 Stage 9)
- * at PLAYWRIGHT_API_BASE_URL; this config only manages the frontend dev server by default.
+ * The manual project expects a backend already running at PLAYWRIGHT_API_BASE_URL; the
+ * hermetic runner opts into having Playwright manage the backend with disposable test state.
  *
- * CI (2026-10-08) runs only the `hermetic` project - the specs whose own headers state they
- * need no live AI provider. The remaining specs require a real, billable model call, or
- * pre-seeded AI-generated state, and stay a deliberate manual-verification step; they are not
- * skipped inside CI, they are simply not in the project CI selects.
+ * `npm run e2e` and CI run only the `hermetic` project. The manual project is included by
+ * `npm run e2e:manual` and contains tests needing real AI calls or pre-seeded AI-generated
+ * state; it remains a deliberate manual-verification step rather than being skipped in CI.
  */
 
 /** Specs that need no *live* AI provider call, so they can run for real in CI: upload-limits
@@ -39,9 +38,8 @@ const frontendServer = {
   },
 };
 
-/** Started only when PLAYWRIGHT_START_BACKEND=1 (CI). Locally the backend is expected to be
- * already running, exactly as it always was, so manual runs keep their current workflow and
- * only the CI environment opts into having Playwright own the backend process too.
+/** Started only when PLAYWRIGHT_START_BACKEND=1 (CI or the hermetic local runner). The full
+ * manual suite continues to use a separately running backend.
  *
  * Credentials/DATABASE_URL/STORAGE_ROOT are inherited from the caller (`...process.env`) rather
  * than defaulted here: each hermetic spec needs its own genuinely fresh throwaway
@@ -53,7 +51,7 @@ const backendServer = {
   url: "http://127.0.0.1:8123/health",
   reuseExistingServer: !process.env.CI,
   timeout: 120_000,
-  env: { ...process.env } as Record<string, string>,
+  env: { ...process.env, ENVIRONMENT: process.env.ENVIRONMENT ?? "test" } as Record<string, string>,
 };
 
 export default defineConfig({
@@ -68,8 +66,8 @@ export default defineConfig({
   webServer: process.env.PLAYWRIGHT_START_BACKEND === "1" ? [backendServer, frontendServer] : frontendServer,
   projects: [
     { name: "hermetic", testMatch: HERMETIC_SPECS, use: { ...devices["Desktop Chrome"] } },
-    // Everything else - kept as one project so a manual `npm run e2e` still covers all eight
-    // specs exactly once, with no overlap and no duplication against `hermetic`.
+    // Everything else stays in the manual project, including the memory test requiring
+    // pre-seeded real AI data.
     { name: "manual", testIgnore: HERMETIC_SPECS, use: { ...devices["Desktop Chrome"] } },
   ],
 });

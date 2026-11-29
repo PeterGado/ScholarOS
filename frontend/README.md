@@ -31,10 +31,16 @@ to the backend during email registration and first-time Google sign-in; never pu
 ```bash
 npm run typecheck       # tsc, no emit
 npm run test            # Vitest + Testing Library (unit/component)
-npm run e2e             # Playwright, against a real running backend - set
-                         # PLAYWRIGHT_API_BASE_URL if it isn't on the default port
+npm run e2e              # hermetic Playwright suite; starts isolated backend/frontend services
+npm run e2e:manual       # full Playwright suite against a separately running, seeded backend
 npm run build            # production build
 ```
+
+The hermetic E2E command uses disposable databases and a fake AI provider; it needs no external
+credentials and makes no billable model calls. For the manual suite, start the backend separately
+and configure its AI provider; some tests make real model calls and may incur charges. The memory
+test also requires real AI-generated memory to be seeded before running. Set
+`PLAYWRIGHT_API_BASE_URL` if the backend is not at `http://127.0.0.1:8123`.
 
 ## Layout
 

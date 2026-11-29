@@ -34,6 +34,13 @@ test("real chat workflow: project -> skip research -> skip style -> generate -> 
   await page.getByRole("button", { name: "Skip and generate" }).click();
 
   await expect(page).toHaveURL(/\/chat\/\d+$/, { timeout: 20_000 });
+  const firstConversationUrl = page.url();
+
+  // Verify a second thread before queuing background work against the hermetic SQLite database.
+  await page.getByRole("link", { name: "Chat" }).click();
+  await page.locator("aside").getByRole("button", { name: "New chat" }).click();
+  await expect(page).toHaveURL(/\/chat\/\d+$/, { timeout: 20_000 });
+  await page.goto(firstConversationUrl);
 
   await page
     .getByPlaceholder(/Message your Agent Workspace/)
@@ -51,11 +58,6 @@ test("real chat workflow: project -> skip research -> skip style -> generate -> 
   // labeled row appearing) rather than the transient "Thinking..." indicator.
   const assistantLabels = page.getByText("Assistant", { exact: true });
   await expect(assistantLabels).toHaveCount(1, { timeout: 60_000 });
-
-  // Starting a second chat from the sidebar works, and both conversations are listed.
-  await page.getByRole("link", { name: "Chat" }).click();
-  await page.locator("aside").getByRole("button", { name: "New chat" }).click();
-  await expect(page).toHaveURL(/\/chat\/\d+$/, { timeout: 20_000 });
 
   // Theme toggle actually switches the whole app shell.
   const html = page.locator("html");
