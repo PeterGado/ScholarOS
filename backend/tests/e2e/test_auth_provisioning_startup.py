@@ -91,6 +91,41 @@ def test_startup_fails_fast_with_a_malformed_password_hash(db_engine, clear_sett
         pass
 
 
+def test_blank_auth_configuration_is_treated_as_unset_and_still_boots(db_engine, clear_settings_cache, monkeypatch):
+    """`AUTH_USERNAME=`/`AUTH_PASSWORD_HASH=` with nothing after the `=` is the normal shape of
+    a local `.env` whose pre-provisioned account has never been filled in. Those blanks mean
+    "not configured" - the same supported no-op as leaving both keys out entirely - not
+    "configured with an empty string". Reading them as the latter made a fresh
+    `uvicorn app.main:app` from a real checkout crash on startup.
+    """
+    monkeypatch.setenv("AUTH_USERNAME", "")
+    monkeypatch.setenv("AUTH_PASSWORD_HASH", "")
+    get_settings.cache_clear()
+
+    with TestClient(app) as client:
+        assert client.get("/health").status_code == 200
+
+    session = build_sessionmaker(db_engine)()
+    try:
+        assert session.query(User).count() == 0
+    finally:
+        session.close()
+
+
+def test_blank_password_hash_still_fails_fast_when_a_username_is_configured(
+    db_engine, clear_settings_cache, monkeypatch
+):
+    """Ignoring empty values must not weaken the partial-configuration guard: a real username
+    with a blank hash is still an incomplete credential, not "no credential configured".
+    """
+    monkeypatch.setenv("AUTH_USERNAME", "researcher")
+    monkeypatch.setenv("AUTH_PASSWORD_HASH", "")
+    get_settings.cache_clear()
+
+    with pytest.raises(Exception), TestClient(app):  # noqa: B017
+        pass
+
+
 def test_startup_uses_fake_provider_without_api_key(db_engine, clear_settings_cache, monkeypatch):
     monkeypatch.setenv("AI_PROVIDER", "fake")
     monkeypatch.setenv("AI_API_KEY", "")

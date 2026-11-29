@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import model_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -54,6 +54,29 @@ class Settings(BaseSettings):
     # see backend/README.md "Authentication Setup" for how to generate one.
     auth_username: str | None = None
     auth_password_hash: str | None = None
+
+    @field_validator("auth_username", "auth_password_hash", mode="before")
+    @classmethod
+    def _blank_auth_value_means_unset(cls, value: object) -> object:
+        """ADR-010's pre-provisioned account is optional - leaving both keys out entirely is a
+        supported no-op (see `sync_configured_user`). A local `.env` usually records that by
+        writing `AUTH_USERNAME=` with nothing after the `=`, so blank means "not configured",
+        not "configured with the empty string": without this, `auth_username` became `""`
+        rather than `None`, `provisioning._validate` read that as a partially configured
+        credential, and a fresh `uvicorn app.main:app` crash-looped.
+
+        Deliberately scoped to these two fields rather than solved with
+        `SettingsConfigDict(env_ignore_empty=True)`, which applies to every setting and would
+        turn genuinely broken production config into a silent fallback: a blank
+        `DATABASE_URL` would quietly boot against the local SQLite default, and a blank
+        `CORS_ALLOWED_ORIGINS` would quietly become the dev-server origin list, instead of both
+        failing loudly at startup. Blanking one of these two while setting the other is still
+        rejected (a real username with a blank hash normalizes to the None/partial case
+        `provisioning._validate` exists to catch).
+        """
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
     # Self-service registration (ADR-011): additive alongside the one pre-provisioned account
     # above. When set, POST /auth/register requires a matching invite_code - a temporary,
     # config-only gate for a friends-testing phase, removable later (clear this var) without a
