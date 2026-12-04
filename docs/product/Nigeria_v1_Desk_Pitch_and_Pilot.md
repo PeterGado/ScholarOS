@@ -84,7 +84,7 @@ A **credit is one complete Chapter 1–3 project** — three chapters, verified 
 
 **White-label:** the desk's name and logo replace ScholarOS in the student-facing UI and the DOCX header. The footer keeps a "Powered by ScholarOS" line unless the desk pays ₦10,000/month for full white-label.
 
-**Quiet months:** do not cancel into the off-season — ask about the annual prepay or a 3-month hold before the quiet months. Season-pass pricing is still an open question in the pricing document (§7) and will be recorded there first.
+**Quiet months:** do not cancel into the off-season — ask about the annual prepay or a 3-month hold before the quiet months. Season-pass pricing is recorded as open question 7 in the pricing document at ₦162,000 for three months (10 credits a month, 10% off), and is not switched on until the owner approves it.
 
 Prices in this sheet are the 2026-12-04 proposal. Any change is made as a dated note in [Pricing and Unit Economics](Nigeria_v1_Pricing_and_Unit_Economics.md), never by quietly editing this page.
 
