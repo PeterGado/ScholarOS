@@ -63,7 +63,7 @@ def test_full_reset_flow_lets_a_user_sign_in_with_a_new_password(client, provisi
         raw_token = _extract_token(sent[0]["html"])
 
         confirm_response = client.post(
-            "/auth/password-reset/confirm", json={"token": raw_token, "new_password": "a-brand-new-password"}
+            "/auth/password-reset/confirm", json={"token": raw_token, "new_password": "a-brand-new-password1"}
         )
         assert confirm_response.status_code == 204
 
@@ -71,7 +71,7 @@ def test_full_reset_flow_lets_a_user_sign_in_with_a_new_password(client, provisi
         assert old_password_login.status_code == 401
 
         new_password_login = client.post(
-            "/auth/login", json={"username": USERNAME, "password": "a-brand-new-password"}
+            "/auth/login", json={"username": USERNAME, "password": "a-brand-new-password1"}
         )
         assert new_password_login.status_code == 200
     finally:
@@ -91,7 +91,7 @@ def test_a_successful_reset_ends_the_sessions_that_existed_before_it(client, pro
 
         client.post("/auth/password-reset/request", json={"email": "researcher2@example.com"})
         raw_token = _extract_token(sent[0]["html"])
-        client.post("/auth/password-reset/confirm", json={"token": raw_token, "new_password": "a-brand-new-password"})
+        client.post("/auth/password-reset/confirm", json={"token": raw_token, "new_password": "a-brand-new-password1"})
 
         # The pre-reset session must no longer be valid - the whole point of ending all
         # sessions is to kick out anyone who already had access (see ConfirmPasswordResetUseCase).
@@ -108,7 +108,7 @@ def test_requesting_a_reset_for_an_unknown_email_still_returns_204(client):
 
 def test_confirming_with_an_unknown_token_returns_401(client):
     response = client.post(
-        "/auth/password-reset/confirm", json={"token": "never-issued", "new_password": "a-brand-new-password"}
+        "/auth/password-reset/confirm", json={"token": "never-issued", "new_password": "a-brand-new-password1"}
     )
 
     assert response.status_code == 401
@@ -146,12 +146,12 @@ def test_a_used_token_cannot_be_replayed(client, provisioned_user):
         raw_token = _extract_token(sent[0]["html"])
 
         first = client.post(
-            "/auth/password-reset/confirm", json={"token": raw_token, "new_password": "a-brand-new-password"}
+            "/auth/password-reset/confirm", json={"token": raw_token, "new_password": "a-brand-new-password1"}
         )
         assert first.status_code == 204
 
         second = client.post(
-            "/auth/password-reset/confirm", json={"token": raw_token, "new_password": "a-different-password"}
+            "/auth/password-reset/confirm", json={"token": raw_token, "new_password": "a-different-password1"}
         )
         assert second.status_code == 401
     finally:

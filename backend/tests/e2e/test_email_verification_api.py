@@ -45,7 +45,7 @@ def _extract_token(html: str) -> str:
     return match.group(1)
 
 
-def _register(client, sent: list[dict], email="new-researcher@example.com", password="a-real-password"):
+def _register(client, sent: list[dict], email="new-researcher@example.com", password="a-real-password1"):
     _install_fake_email_sender(sent)
     response = client.post("/auth/register", json={"email": email, "password": password})
     assert response.status_code == 201, response.text

@@ -147,11 +147,11 @@ def test_another_users_memory_is_invisible_and_cannot_be_superseded(client, auth
 
     session = build_sessionmaker(db_engine)()
     try:
-        session.add(User(username="intruder-memory", password_hash=hash_password("intruder-pass")))
+        session.add(User(username="intruder-memory", password_hash=hash_password("intruder-pass1")))
         session.commit()
     finally:
         session.close()
-    intruder_login = client.post("/auth/login", json={"username": "intruder-memory", "password": "intruder-pass"})
+    intruder_login = client.post("/auth/login", json={"username": "intruder-memory", "password": "intruder-pass1"})
     intruder_headers = {"Authorization": f"Bearer {intruder_login.json()['access_token']}"}
     client.post("/agents", json={"project_title": "Other", "project_topic": "Other"}, headers=intruder_headers)
 

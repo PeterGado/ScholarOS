@@ -169,9 +169,9 @@ def _build_set_password_use_case(*, is_breached=lambda password: False):
 def test_setting_a_password_hashes_and_stores_it():
     use_case, user_account, uow = _build_set_password_use_case()
 
-    use_case.execute(user_id=7, password="a-real-password")
+    use_case.execute(user_id=7, password="a-real-password1")
 
-    assert verify_password("a-real-password", user_account.password_hashes[7])
+    assert verify_password("a-real-password1", user_account.password_hashes[7])
     assert uow.committed is True
 
 
@@ -188,6 +188,6 @@ def test_a_breached_password_is_rejected():
     use_case, user_account, _ = _build_set_password_use_case(is_breached=lambda password: True)
 
     with pytest.raises(PasswordCompromisedError):
-        use_case.execute(user_id=7, password="a-real-password")
+        use_case.execute(user_id=7, password="a-real-password1")
 
     assert 7 not in user_account.password_hashes

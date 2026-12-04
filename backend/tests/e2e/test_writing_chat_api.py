@@ -256,12 +256,12 @@ def test_sending_a_message_with_another_users_segment_id_returns_404(client, db_
     session = build_sessionmaker(db_engine)()
     try:
         session.add(User(username="intruder2",
-                    password_hash=hash_password("intruder-pass")))
+                    password_hash=hash_password("intruder-pass1")))
         session.commit()
     finally:
         session.close()
     intruder_login = client.post(
-        "/auth/login", json={"username": "intruder2", "password": "intruder-pass"})
+        "/auth/login", json={"username": "intruder2", "password": "intruder-pass1"})
     intruder_headers = {
         "Authorization": f"Bearer {intruder_login.json()['access_token']}"}
     client.post("/agents", json={"project_title": "Intruder Thesis",
@@ -380,12 +380,12 @@ def test_conversations_and_messages_do_not_leak_across_agents(client, auth_heade
     session = build_sessionmaker(db_engine)()
     try:
         session.add(User(username="intruder-chat",
-                    password_hash=hash_password("intruder-pass")))
+                    password_hash=hash_password("intruder-pass1")))
         session.commit()
     finally:
         session.close()
     intruder_login = client.post(
-        "/auth/login", json={"username": "intruder-chat", "password": "intruder-pass"})
+        "/auth/login", json={"username": "intruder-chat", "password": "intruder-pass1"})
     intruder_headers = {
         "Authorization": f"Bearer {intruder_login.json()['access_token']}"}
     client.post("/agents", json={"project_title": "Other",
@@ -508,12 +508,12 @@ def test_deleting_another_users_conversation_is_rejected_as_not_found(client, db
     session = build_sessionmaker(db_engine)()
     try:
         session.add(User(username="intruder-delete-chat",
-                    password_hash=hash_password("intruder-pass")))
+                    password_hash=hash_password("intruder-pass1")))
         session.commit()
     finally:
         session.close()
     intruder_login = client.post(
-        "/auth/login", json={"username": "intruder-delete-chat", "password": "intruder-pass"})
+        "/auth/login", json={"username": "intruder-delete-chat", "password": "intruder-pass1"})
     intruder_headers = {
         "Authorization": f"Bearer {intruder_login.json()['access_token']}"}
     client.post("/agents", json={"project_title": "Other",
@@ -709,12 +709,12 @@ def test_reply_status_for_another_users_conversation_returns_404(client, db_engi
     session = build_sessionmaker(db_engine)()
     try:
         session.add(User(username="intruder-reply-status",
-                    password_hash=hash_password("intruder-pass")))
+                    password_hash=hash_password("intruder-pass1")))
         session.commit()
     finally:
         session.close()
     intruder_login = client.post(
-        "/auth/login", json={"username": "intruder-reply-status", "password": "intruder-pass"})
+        "/auth/login", json={"username": "intruder-reply-status", "password": "intruder-pass1"})
     intruder_headers = {
         "Authorization": f"Bearer {intruder_login.json()['access_token']}"}
     client.post("/agents", json={"project_title": "Other",

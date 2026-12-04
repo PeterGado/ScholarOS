@@ -96,12 +96,12 @@ def test_a_google_only_account_can_set_a_password_and_then_sign_in_with_it(clien
         headers = _google_only_account(client, sub="google-subject-setpw")
         assert client.get("/auth/profile", headers=headers).json()["has_password"] is False
 
-        response = client.post("/auth/password/set", json={"password": "a-brand-new-password"}, headers=headers)
+        response = client.post("/auth/password/set", json={"password": "a-brand-new-password1"}, headers=headers)
 
         assert response.status_code == 204
         assert client.get("/auth/profile", headers=headers).json()["has_password"] is True
         login = client.post(
-            "/auth/login", json={"username": "researcher@example.com", "password": "a-brand-new-password"}
+            "/auth/login", json={"username": "researcher@example.com", "password": "a-brand-new-password1"}
         )
         assert login.status_code == 200
     finally:

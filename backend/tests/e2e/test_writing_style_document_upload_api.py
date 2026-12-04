@@ -179,11 +179,11 @@ def test_style_document_upload_cannot_be_bypassed_with_another_users_ownership(c
 
     session = build_sessionmaker(db_engine)()
     try:
-        session.add(User(username="intruder", password_hash=hash_password("intruder-pass")))
+        session.add(User(username="intruder", password_hash=hash_password("intruder-pass1")))
         session.commit()
     finally:
         session.close()
-    intruder_login = client.post("/auth/login", json={"username": "intruder", "password": "intruder-pass"})
+    intruder_login = client.post("/auth/login", json={"username": "intruder", "password": "intruder-pass1"})
     intruder_headers = {"Authorization": f"Bearer {intruder_login.json()['access_token']}"}
     client.post(
         "/agents", json={"project_title": "Intruder Thesis", "project_topic": "Other Topic"}, headers=intruder_headers

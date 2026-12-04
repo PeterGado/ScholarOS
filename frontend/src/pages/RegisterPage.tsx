@@ -144,8 +144,13 @@ export function RegisterPage() {
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="new-password"
               minLength={8}
+              pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}"
+              title="At least 8 characters, including a letter and a number"
               required
             />
+            <p className="text-xs text-muted-foreground">
+              At least 8 characters, including a letter and a number.
+            </p>
           </div>
           <TurnstileWidget onToken={setTurnstileToken} />
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

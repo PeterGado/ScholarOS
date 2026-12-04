@@ -23,6 +23,7 @@ from app.auth.exceptions import (
     InvalidSessionError,
     InvalidVerificationTokenError,
     PasswordCompromisedError,
+    PasswordMissingLetterOrNumberError,
     WeakPasswordError,
 )
 from app.core.exceptions import (
@@ -236,6 +237,7 @@ def register_exception_handlers(app: FastAPI) -> None:
     app.add_exception_handler(InvalidSessionError, _handle_unauthorized)
     app.add_exception_handler(InvalidInviteCodeError, _handle_unauthorized)
     app.add_exception_handler(WeakPasswordError, _handle_invalid_input)
+    app.add_exception_handler(PasswordMissingLetterOrNumberError, _handle_invalid_input)
     app.add_exception_handler(PasswordCompromisedError, _handle_invalid_input)
     app.add_exception_handler(BotVerificationFailedError, _handle_invalid_input)
     app.add_exception_handler(InvalidGoogleTokenError, _handle_unauthorized)
