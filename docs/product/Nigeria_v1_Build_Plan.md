@@ -182,4 +182,5 @@ Steps 4–5 and 7 need Slice 2 and Slice 3 deployed. Until Gate 1 (it works) and
 | Date | Slice | Result | Gate |
 | --- | --- | --- | --- |
 | 2026-11-30 | 0 (docs) | Plan documents written; no code changed | docs only — suites not run |
+| 2026-12-04 | 0 | Baseline recorded on `feat/nigeria-v1`: backend `1166 passed, 12 skipped` in 162.84s; frontend `16 files, 87 tests passed` in 7.43s; `GET https://scholaros-backend.fly.dev/health` → 200 `{"status":"ok"}`; unauth `/ai/usage` → 401 as expected; Playwright e2e not run (needs browsers + full stack). Finding from the same read: generation is chat-reply-only — there is no chapter or per-section draft model, segments are prompt instructions, and `ai_max_output_tokens = 4096` bounds one reply, so Chapters 1–3 cannot be produced as a project yet | gate green (docs only changed) |
 | 2026-12-04 | 0 (docs) | Sequencing corrected: order-of-proof gates inserted so billing is built early but stays off until the DOCX works and free customers confirm it; demo script stops at step 3/6 until then | docs only — suites not run |
