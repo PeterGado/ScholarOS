@@ -119,23 +119,23 @@ Implementation: every AI-triggering use case already passes `AiUsageGuard.check`
 | Support / airtime | ₦40,000 | Founder-run, WhatsApp-first |
 | **Total before marketing** | **≈ ₦115,000** | |
 
-Break-even at the ≈ ₦115,000 fixed cost: **49 chapters**, or **17 Chapter 1–3 packs**, or **3 desk plans at list**, or **4 founding desks**, or **5 Starter desks**, or **1 Studio plan**. That is about **₦124,000 of revenue** at a 92.5% blended margin, and the desk route is the shortest by a wide margin — which is why it is the first channel and why the founding rate is worth extending.
+Break-even at the ≈ ₦115,000 fixed cost, including one local-card Paystack fee (1.5% + ₦100) per purchase: **52 individual chapters**, or **17 Chapter 1–3 packs**, or **3 desk plans at list**, or **4 founding desks**, or **5 Starter desks**, or **1 Studio plan**. Using the month-3 forecast average transaction size of ₦6,816, fixed costs are covered at about **₦128,445/month in revenue** after the 7.5% generation cost, the 1.5% card fee, and the ₦100 per-transaction fee. The desk route is the shortest by a wide margin — which is why it is the first channel and why the founding rate is worth extending.
 
 ---
 
 ## 4. Margin table
 
-| Offer | Price | Variable cost | Gross margin | Break-even at fixed cost |
+| Offer | Price | Generation cost | Gross margin before Paystack fees | Break-even including Paystack fees |
 | --- | --- | --- | --- | --- |
-| Chapter | ₦2,500 | ₦150 | ₦2,350 (94%) | 49 chapters |
+| Chapter | ₦2,500 | ₦150 | ₦2,350 (94%) | 52 chapters |
 | Project pack Ch. 1–3 | ₦7,500 | ₦450 | ₦7,050 (94%) | 17 packs |
 | Starter desk (5 credits) | ₦30,000 | ₦2,250 | ₦27,750 (92.5%) | 5 desks |
 | Desk plan (10 credits) | ₦60,000 | ₦4,500 | ₦55,500 (92.5%) | 3 desks |
 | Studio plan (30 credits) | ₦165,000 | ₦13,500 | ₦151,500 (92%) | 1 desk |
 | Founding desk (uncapped, through June 30, 2027 inclusive) | ₦35,000 | ₦4,500 | ₦30,500 (87%) | 4 desks |
-| Defence pack | ₦3,000 | ₦300 | ₦2,700 (90%) | 43 packs |
+| Defence pack | ₦3,000 | ₦300 | ₦2,700 (90%) | 46 packs |
 
-Fixed costs are covered at roughly **₦124,000/month of revenue** (₦115,000 ÷ 92.5%). Assuming one domestic Paystack transaction for each of the 180 paid students and 10 desks (190 transactions), fees at 1.5% plus ₦100 per transaction are ₦38,425 on ₦1,295,000 revenue and ₦42,175 on ₦1,545,000. After the existing 7.5% generation cost, ₦115,000 fixed costs, and Paystack fees, the month-3 forecast leaves **₦1,044,450–₦1,271,950** before marketing and founder time. The founding rate gives up ₦25,000 a desk a month against list — ₦250,000 across ten desks, ₦2.5M across a hundred — which is exactly why a date, not a desk count, ends it: the date caps the give-away without capping the business. What it buys is the testimonials the second desk sale needs, which is cheaper than any ad that converts a desk.
+The break-even counts include 1.5% of each payment plus ₦100 per transaction, assuming one transaction per listed offer; the generation-cost and gross-margin columns exclude processor fees. Assuming all 190 month-3 forecast payments use local cards (one payment each for 180 students and 10 desks), Paystack fees are ₦38,425 on ₦1,295,000 revenue and ₦42,175 on ₦1,545,000. After the existing 7.5% generation cost, ₦115,000 fixed costs, and Paystack fees, the month-3 forecast leaves **₦1,044,450–₦1,271,950** before marketing and founder time. The founding rate gives up ₦25,000 a desk a month against list — ₦250,000 across ten desks, ₦2.5M across a hundred — which is exactly why a date, not a desk count, ends it: the date caps the give-away without capping the business. What it buys is the testimonials the second desk sale needs, which is cheaper than any ad that converts a desk.
 
 ---
 
@@ -177,5 +177,5 @@ Cadence: prices reviewed quarterly, on the first Monday of Jan/Apr/Jul/Oct. Any 
 
 9. **The student pack is ₦7,500, not ₦6,000.** At ₦6,000 it equalled the desk's own credit cost and a desk's client could buy direct at the desk's price; ₦7,500 is the à-la-carte total and a quarter above the desk's credit. The ₦1,500 bundle discount is given up rather than funded by the desk channel.
 10. **The value ceiling is ₦9,000 a credit** (₦3,000 a chapter, ₦9,000 a pack), the writer's low end; no repricing above it is a leak, and the margin percentage never sets the price.
-11. **Campus agents earn 15% of the referred student's first payment only** — ₦1,125 on a ₦7,500 pack, ₦9,000 on a ₦60,000 desk plan — instead of 15% plus ₦500 a credit, which put a pack at ₦2,625, above the ≤ ₦2,000 student CAC ceiling in [Metrics and Risk](Nigeria_v1_Metrics_and_Risk.md) #2, and left a single sale below the ₦5,000 monthly payout floor; balances below ₦1,000 now roll over.
+11. **Campus agents earn 15% of each referred buyer's first payment, whether the buyer is a student or a desk owner** — ₦1,125 on a ₦7,500 student pack, ₦9,000 on a ₦60,000 desk plan. For a desk referral, commission applies to the desk owner's payment, not the desk's students. The 15% replaces 15% plus ₦500 a credit, which put a pack at ₦2,625, above the ≤ ₦2,000 student CAC ceiling in [Metrics and Risk](Nigeria_v1_Metrics_and_Risk.md) #2, and left a single sale below the ₦5,000 monthly payout floor; balances below ₦1,000 now roll over.
 12. **The funnel's ₦2,500 average was one chapter a student** and contradicted the ≥ 2.1 chapters per paying student in Metrics #3; [Go To Market](Nigeria_v1_Go_To_Market.md) §6 now uses ₦5,250 a student and ₦1,295,000 a month, with a blended CAC of about ₦1,600 on ₦300,000 of test spend.

@@ -284,6 +284,9 @@ class SeedGuidesUseCase:
                 continue
             try:
                 self._repository.add(guide, created_by_user_id=None)
+                # Commit this version before the next insert, whose conflict recovery may roll
+                # back the whole session.
+                self._uow.commit()
             except DuplicateGuideVersionError:
                 # Two workers booting at the same time can both pass the check above; the
                 # loser's insert hits the unique constraint. Skip only when that exact

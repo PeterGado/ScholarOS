@@ -7,6 +7,8 @@ from sqlalchemy.exc import IntegrityError
 
 from app.database.session import build_engine, build_sessionmaker, init_db
 from app.database.shared_models import User
+from app.database.unit_of_work import SqlAlchemyUnitOfWork
+from app.modules.guide.application import guides as guide_application
 from app.modules.guide.application.guides import SeedGuidesUseCase
 from app.modules.guide.domain.exceptions import DuplicateGuideVersionError
 from app.modules.guide.domain.seeds import SEEDED_GUIDES
@@ -95,6 +97,53 @@ def test_seed_does_not_skip_a_family_collision_without_the_seed_version(db_sessi
         SeedGuidesUseCase(repository, _FakeUnitOfWork()).execute()
 
     assert repository.get_version(SEEDED_GUIDES[0].slug, SEEDED_GUIDES[0].version) is None
+
+
+def test_seed_conflict_rollback_preserves_earlier_committed_guides(db_session, monkeypatch):
+    before_conflict = replace(
+        SEEDED_GUIDES[0], slug="seed_before_conflict", name="Seed before conflict"
+    )
+    conflicting = replace(
+        SEEDED_GUIDES[0], slug="seed_conflict", name="Seed conflict"
+    )
+    after_conflict = replace(
+        SEEDED_GUIDES[0], slug="seed_after_conflict", name="Seed after conflict"
+    )
+    monkeypatch.setattr(
+        guide_application,
+        "SEEDED_GUIDES",
+        (before_conflict, conflicting, after_conflict),
+    )
+    session_factory = build_sessionmaker(db_session.get_bind())
+
+    class ConcurrentSeederRepository(SqlAlchemyGuideRepository):
+        conflict_inserted = False
+
+        def add(self, definition, *, created_by_user_id=None):
+            if definition.slug == conflicting.slug and not self.conflict_inserted:
+                self._session.rollback()
+                competing_session = session_factory()
+                try:
+                    SqlAlchemyGuideRepository(competing_session).add(
+                        definition, created_by_user_id=None
+                    )
+                    competing_session.commit()
+                finally:
+                    competing_session.close()
+                self.conflict_inserted = True
+            return super().add(
+                definition, created_by_user_id=created_by_user_id
+            )
+
+    repository = ConcurrentSeederRepository(db_session)
+    created = SeedGuidesUseCase(
+        repository, SqlAlchemyUnitOfWork(db_session)
+    ).execute()
+
+    assert created == 2
+    assert repository.get_version(before_conflict.slug, before_conflict.version) is not None
+    assert repository.get_version(conflicting.slug, conflicting.version) is not None
+    assert repository.get_version(after_conflict.slug, after_conflict.version) is not None
 
 
 def test_duplicate_version_is_translated_after_rollback(db_session):
