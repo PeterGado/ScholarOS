@@ -94,6 +94,8 @@ def validate_definition(definition: GuideDefinition) -> None:
         raise InvalidGuideError("version must be at least 1")
 
     titled = {number for number, _ in definition.chapter_titles}
+    if len(titled) != len(definition.chapter_titles):
+        raise InvalidGuideError("chapter_titles must list each chapter number once")
     for number in SUPPORTED_CHAPTERS:
         if number not in titled:
             raise InvalidGuideError(f"chapter {number} has no title")
