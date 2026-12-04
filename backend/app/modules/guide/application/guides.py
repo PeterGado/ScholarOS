@@ -182,6 +182,10 @@ def build_definition_from_payload(payload: dict[str, Any], *, source: str) -> Gu
             )
         if not isinstance(rule_name, str) or not rule_name.strip():
             raise InvalidGuideError(f"guide {slug!r}: rule {rule_key!r} needs a name")
+        if len(rule_name) > 300:
+            raise InvalidGuideError(
+                f"guide {slug!r}: rule {rule_key!r} name must be at most 300 characters"
+            )
         if not isinstance(instructions, str) or not instructions.strip():
             raise InvalidGuideError(f"guide {slug!r}: rule {rule_key!r} needs instructions")
         if not isinstance(order, int) or isinstance(order, bool) or order < 1:
