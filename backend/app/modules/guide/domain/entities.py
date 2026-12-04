@@ -54,6 +54,10 @@ class GuideDefinition:
     source: str = "seed"
     extra_chapter_titles: tuple[tuple[int, str], ...] = ()
     created_by_user_id: int | None = None
+    guide_version_id: int | None = None
+    """The stored version row, when this definition was read back rather than built in
+    code. What a project chapter pins to, so a later guide revision never changes a
+    chapter a student already started."""
 
     def rules_for_chapter(self, chapter_number: int) -> tuple[GuideRule, ...]:
         return tuple(

@@ -375,11 +375,11 @@ def list_segment_templates(
     user_id: int = Depends(get_current_user_id),
     use_case: ListSegmentTemplatesUseCase = Depends(get_list_segment_templates_use_case),
 ) -> SegmentTemplateListResponse:
-    """Lists every built-in Segment Template (2026-10-02) - static reference data available to
-    any authenticated user, not scoped to an Agent (there's nothing to own yet - a template is
-    only ever applied, never created, through this API).
+    """Lists the guide catalogue as Segment Templates (2026-12-04): the seeded formats plus
+    this account's own imports, never another account's. Not scoped to an Agent - a template is
+    only ever applied, never created, through this API.
     """
-    return SegmentTemplateListResponse.from_domain(use_case.execute())
+    return SegmentTemplateListResponse.from_domain(use_case.execute(user_id=user_id))
 
 
 @router.post(

@@ -282,9 +282,12 @@ class TooManyWritingSegmentsError(WritingDomainError):
 
 
 class SegmentTemplateNotFoundError(WritingDomainError):
-    """No built-in Segment Template matches the given template_id (app.modules.writing.domain.
-    segment_templates.SEGMENT_TEMPLATES) - always a client error, never an ownership question,
-    since templates aren't user-scoped data.
+    """No Segment Template matches the given template_id. A template is a guide from the
+    catalogue (app.modules.guide), and its `template_id` is that guide's slug, so this is
+    raised for a slug that is not visible to the caller - a seeded guide the catalogue does
+    not have, or another account's import, which is indistinguishable from an unknown slug by
+    design (2026-12-04, when the catalogue became the single source and the writing module's
+    own hard-coded FELC copy was removed).
     """
 
     def __init__(self, *, template_id: str) -> None:

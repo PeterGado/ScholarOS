@@ -36,6 +36,7 @@ def _to_definition(guide: GuideModel, version: GuideVersionModel) -> GuideDefini
         is_nigerian=guide.is_nigerian,
         source=version.source,
         created_by_user_id=guide.created_by_user_id,
+        guide_version_id=version.guide_version_id,
     )
 
 

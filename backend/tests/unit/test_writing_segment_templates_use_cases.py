@@ -3,6 +3,9 @@ import pytest
 from app.modules.agent.domain.entities import Agent
 from app.modules.agent.domain.exceptions import AgentNotFoundForUserError
 from app.modules.agent.domain.repositories import AgentRepository
+from app.modules.guide.domain.entities import GuideDefinition
+from app.modules.guide.domain.repositories import GuideRepository
+from app.modules.guide.domain.seeds import SEEDED_GUIDES
 from app.modules.writing.application.segment_templates import (
     ApplySegmentTemplateUseCase,
     ListSegmentTemplatesUseCase,
@@ -14,10 +17,6 @@ from app.modules.writing.application.segments import (
 from app.modules.writing.domain.entities import WritingSegment
 from app.modules.writing.domain.exceptions import SegmentTemplateNotFoundError
 from app.modules.writing.domain.repositories import WritingSegmentRepository
-from app.modules.writing.domain.segment_templates import (
-    FYP1_WRITING_GUIDE_TEMPLATE,
-    SEGMENT_TEMPLATES,
-)
 
 USER_ID = 1
 AGENT_ID = 1
@@ -86,19 +85,68 @@ class FakeUnitOfWork:
         self.rolled_back = True
 
 
-def _build_apply_use_case(segments: FakeWritingSegmentRepository, agents: FakeAgentRepository | None = None):
+class FakeGuideRepository(GuideRepository):
+    """The guide catalogue in memory. The FELC rules stopped being hard-coded in the writing
+    module (2026-12-04), so these tests now go through the catalogue, the same place the API
+    does - not a second copy of the same format.
+    """
+
+    def __init__(self) -> None:
+        self._guides: dict[str, list[GuideDefinition]] = {}
+
+    def list_latest(self):
+        return tuple(sorted((v[-1] for v in self._guides.values()), key=lambda g: g.name))
+
+    def get_latest(self, slug):
+        versions = self._guides.get(slug)
+        return versions[-1] if versions else None
+
+    def get_version(self, slug, version):
+        return next((g for g in self._guides.get(slug, []) if g.version == version), None)
+
+    def add(self, definition, *, created_by_user_id=None):
+        self._guides.setdefault(definition.slug, []).append(definition)
+        return definition
+
+
+def _felc_rules():
+    """The FELC rules as the catalogue defines them, in the order a template applies them -
+    the writing module no longer carries its own copy (2026-12-04)."""
+    felc = next(guide for guide in SEEDED_GUIDES if guide.slug == "felc-unimas-fyp1")
+    return [
+        rule
+        for chapter_number, _ in sorted(felc.chapter_titles)
+        for rule in felc.rules_for_chapter(chapter_number)
+    ]
+
+
+def _catalogue() -> FakeGuideRepository:
+    repository = FakeGuideRepository()
+    for guide in SEEDED_GUIDES:
+        repository.add(guide)
+    return repository
+
+
+def _build_apply_use_case(
+    segments: FakeWritingSegmentRepository,
+    agents: FakeAgentRepository | None = None,
+    guides: FakeGuideRepository | None = None,
+):
     create_use_case = CreateWritingSegmentUseCase(segments, agents or FakeAgentRepository(), FakeUnitOfWork())
-    return ApplySegmentTemplateUseCase(create_use_case)
+    return ApplySegmentTemplateUseCase(create_use_case, guides or _catalogue())
 
 
 # --- ListSegmentTemplatesUseCase --------------------------------------------------------------
 
 
-def test_lists_the_built_in_templates():
-    result = ListSegmentTemplatesUseCase().execute()
+def test_lists_the_guide_catalogue_as_templates():
+    result = ListSegmentTemplatesUseCase(_catalogue()).execute(user_id=USER_ID)
 
-    assert result == SEGMENT_TEMPLATES
-    assert FYP1_WRITING_GUIDE_TEMPLATE in result
+    template_ids = [template.template_id for template in result]
+    assert template_ids == [guide.slug for guide in sorted(SEEDED_GUIDES, key=lambda g: g.name)]
+    felc = next(template for template in result if template.template_id == "felc-unimas-fyp1")
+    assert len(felc.entries) == 18
+    assert felc.entries[0].name == "Ch1: Background of the Study"
 
 
 # --- ApplySegmentTemplateUseCase --------------------------------------------------------------
@@ -111,56 +159,75 @@ def test_raises_for_an_unknown_template_id():
         use_case.execute(user_id=USER_ID, template_id="not-a-real-template")
 
 
+def test_a_guide_imported_by_another_account_is_not_an_available_template():
+    guides = _catalogue()
+    guides.add(
+        SEEDED_GUIDES[0].__class__(
+            slug="someone_elses",
+            name="Someone else's guide",
+            description="Imported by another account.",
+            version=1,
+            rules=SEEDED_GUIDES[0].rules,
+            chapter_titles=SEEDED_GUIDES[0].chapter_titles,
+            created_by_user_id=2,
+        )
+    )
+    use_case = _build_apply_use_case(FakeWritingSegmentRepository(), guides=guides)
+
+    with pytest.raises(SegmentTemplateNotFoundError):
+        use_case.execute(user_id=USER_ID, template_id="someone_elses")
+
+
 def test_raises_when_the_user_has_no_agent():
     use_case = _build_apply_use_case(FakeWritingSegmentRepository(), agents=FakeAgentRepository(agents={}))
 
     with pytest.raises(AgentNotFoundForUserError):
-        use_case.execute(user_id=USER_ID, template_id=FYP1_WRITING_GUIDE_TEMPLATE.template_id)
+        use_case.execute(user_id=USER_ID, template_id="felc-unimas-fyp1")
 
 
 def test_applying_a_template_creates_every_entry():
     segments = FakeWritingSegmentRepository()
     use_case = _build_apply_use_case(segments)
 
-    result = use_case.execute(user_id=USER_ID, template_id=FYP1_WRITING_GUIDE_TEMPLATE.template_id)
+    result = use_case.execute(user_id=USER_ID, template_id="felc-unimas-fyp1")
 
-    assert len(result.created) == len(FYP1_WRITING_GUIDE_TEMPLATE.entries)
+    assert len(result.created) == len(_felc_rules())
     assert result.skipped_existing == []
     assert result.limit_reached is False
-    assert len(segments.list_by_agent_id(AGENT_ID)) == len(FYP1_WRITING_GUIDE_TEMPLATE.entries)
+    assert len(segments.list_by_agent_id(AGENT_ID)) == len(_felc_rules())
     created_names = {s.name for s in result.created}
-    expected_names = {e.name for e in FYP1_WRITING_GUIDE_TEMPLATE.entries}
+    expected_names = {rule.name for rule in _felc_rules()}
     assert created_names == expected_names
 
 
 def test_applying_a_template_twice_skips_everything_the_second_time():
     segments = FakeWritingSegmentRepository()
     use_case = _build_apply_use_case(segments)
-    use_case.execute(user_id=USER_ID, template_id=FYP1_WRITING_GUIDE_TEMPLATE.template_id)
+    use_case.execute(user_id=USER_ID, template_id="felc-unimas-fyp1")
 
-    second_result = use_case.execute(user_id=USER_ID, template_id=FYP1_WRITING_GUIDE_TEMPLATE.template_id)
+    second_result = use_case.execute(user_id=USER_ID, template_id="felc-unimas-fyp1")
 
     assert second_result.created == []
-    assert len(second_result.skipped_existing) == len(FYP1_WRITING_GUIDE_TEMPLATE.entries)
+    assert len(second_result.skipped_existing) == len(_felc_rules())
     # Re-applying never duplicates rows.
-    assert len(segments.list_by_agent_id(AGENT_ID)) == len(FYP1_WRITING_GUIDE_TEMPLATE.entries)
+    assert len(segments.list_by_agent_id(AGENT_ID)) == len(_felc_rules())
 
 
 def test_applying_a_template_on_top_of_a_manually_created_same_named_segment_skips_just_that_one():
     manual = WritingSegment(
         agent_id=AGENT_ID,
-        name=FYP1_WRITING_GUIDE_TEMPLATE.entries[0].name,
+        name=_felc_rules()[0].name,
         instructions="My own instructions, written before applying the template.",
     )
     segments = FakeWritingSegmentRepository(existing=[manual])
     use_case = _build_apply_use_case(segments)
 
-    result = use_case.execute(user_id=USER_ID, template_id=FYP1_WRITING_GUIDE_TEMPLATE.template_id)
+    result = use_case.execute(user_id=USER_ID, template_id="felc-unimas-fyp1")
 
-    assert result.skipped_existing == [FYP1_WRITING_GUIDE_TEMPLATE.entries[0].name]
-    assert len(result.created) == len(FYP1_WRITING_GUIDE_TEMPLATE.entries) - 1
+    assert result.skipped_existing == [_felc_rules()[0].name]
+    assert len(result.created) == len(_felc_rules()) - 1
     # The user's own pre-existing instructions for that one segment are left untouched.
-    untouched = segments.get_by_agent_id_and_name(AGENT_ID, FYP1_WRITING_GUIDE_TEMPLATE.entries[0].name)
+    untouched = segments.get_by_agent_id_and_name(AGENT_ID, _felc_rules()[0].name)
     assert untouched.instructions == "My own instructions, written before applying the template."
 
 
@@ -172,7 +239,7 @@ def test_applying_a_template_stops_cleanly_once_the_segment_limit_is_reached():
     segments = FakeWritingSegmentRepository(existing=existing)
     use_case = _build_apply_use_case(segments)
 
-    result = use_case.execute(user_id=USER_ID, template_id=FYP1_WRITING_GUIDE_TEMPLATE.template_id)
+    result = use_case.execute(user_id=USER_ID, template_id="felc-unimas-fyp1")
 
     assert result.limit_reached is True
     assert len(result.created) == 2

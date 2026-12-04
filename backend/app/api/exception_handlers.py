@@ -36,6 +36,12 @@ from app.modules.agent.domain.exceptions import (
     AgentAlreadyExistsForUserError,
     AgentNotFoundForUserError,
 )
+from app.modules.chapter.domain.exceptions import (
+    ChapterSectionNotFoundError,
+    EmptySectionContentError,
+    ProjectChaptersAlreadyExistError,
+    SectionContentTooLongError,
+)
 from app.modules.document.domain.exceptions import (
     DocumentCannotBeDeletedError,
     DocumentCannotBeRetriedError,
@@ -217,6 +223,10 @@ def register_exception_handlers(app: FastAPI) -> None:
     app.add_exception_handler(GuideNotFoundError, _handle_not_found)
     app.add_exception_handler(InvalidGuideError, _handle_invalid_input)
     app.add_exception_handler(DuplicateGuideVersionError, _handle_conflict)
+    app.add_exception_handler(ChapterSectionNotFoundError, _handle_not_found)
+    app.add_exception_handler(ProjectChaptersAlreadyExistError, _handle_conflict)
+    app.add_exception_handler(EmptySectionContentError, _handle_invalid_input)
+    app.add_exception_handler(SectionContentTooLongError, _handle_invalid_input)
     app.add_exception_handler(ConversationNotFoundError, _handle_not_found)
     app.add_exception_handler(ChatReplyWorkItemNotFoundError, _handle_not_found)
     app.add_exception_handler(ChatReplyCannotBeRetriedError, _handle_conflict)

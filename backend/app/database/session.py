@@ -195,6 +195,10 @@ def _register_all_models() -> None:
     from app.core.rate_limit_models import RateLimitCounter  # noqa: F401
     from app.database.shared_models import User  # noqa: F401
     from app.modules.agent.infrastructure.models import Agent  # noqa: F401
+    from app.modules.chapter.infrastructure.models import (  # noqa: F401
+        ChapterSection,
+        ProjectChapter,
+    )
     from app.modules.document.infrastructure.models import (
         ResearchDocument,  # noqa: F401
     )
