@@ -97,6 +97,13 @@ class FakeGuideRepository(GuideRepository):
     def list_latest(self):
         return tuple(sorted((v[-1] for v in self._guides.values()), key=lambda g: g.name))
 
+    def list_latest_visible(self, *, user_id):
+        return tuple(
+            guide
+            for guide in self.list_latest()
+            if guide.created_by_user_id is None or guide.created_by_user_id == user_id
+        )
+
     def get_latest(self, slug):
         versions = self._guides.get(slug)
         return versions[-1] if versions else None

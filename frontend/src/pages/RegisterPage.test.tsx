@@ -100,6 +100,20 @@ describe("RegisterPage", () => {
     );
   });
 
+  it("accepts passwords containing Unicode letters", async () => {
+    vi.mocked(authApi.register).mockResolvedValue({ access_token: "token-123", token_type: "bearer" });
+    const user = userEvent.setup();
+    renderRegisterPage();
+
+    await user.type(screen.getByLabelText("Email"), "new-researcher@example.com");
+    await user.type(screen.getByLabelText("Password"), "pässword1");
+    await user.click(screen.getByRole("button", { name: "Create account" }));
+
+    await waitFor(() =>
+      expect(authApi.register).toHaveBeenCalledWith("new-researcher@example.com", "pässword1", null, ""),
+    );
+  });
+
   it("submits the invite code for email registration and Google sign-in when required", async () => {
     vi.stubEnv("VITE_REQUIRE_INVITE_CODE", "true");
     vi.mocked(authApi.register).mockResolvedValue({ access_token: "token-123", token_type: "bearer" });

@@ -109,6 +109,7 @@ def validate_definition(definition: GuideDefinition) -> None:
         raise InvalidGuideError("a guide must define at least one rule")
 
     seen_keys: set[str] = set()
+    seen_names: set[str] = set()
     orders_by_chapter: dict[int, set[int]] = {}
     chapters_with_rules: set[int] = set()
     for rule in definition.rules:
@@ -125,6 +126,9 @@ def validate_definition(definition: GuideDefinition) -> None:
             )
         if not rule.name.strip():
             raise InvalidGuideError(f"rule {rule.rule_key!r} has a blank name")
+        if rule.name in seen_names:
+            raise InvalidGuideError(f"duplicate rule name {rule.name!r}")
+        seen_names.add(rule.name)
         if not rule.instructions.strip():
             raise InvalidGuideError(f"rule {rule.rule_key!r} has blank instructions")
 

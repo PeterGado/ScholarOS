@@ -8,7 +8,7 @@
 
 ## 1. The pitch — 30 seconds, say it close to this
 
-> "You charge ₦60–100k a project and lose days to typing, formatting and chasing references. I cut Chapters 1 to 3 to under an hour, with references checked and your department format already applied — so you take five times the clients with the same staff. ₦60,000 a month covers ten projects, ₦35,000 for every desk that signs before July. No cap — buy as many credits as you can sell. Chapters 4 and 5 stay yours, because those need real data. First project free."
+> "You charge ₦60–100k a project and lose days to typing, formatting and chasing references. I cut Chapters 1 to 3 to under an hour, with references checked and your department format already applied — so you take five times the clients with the same staff. ₦60,000 a month covers ten projects, ₦35,000 for every desk that signs by June 30, 2027 (inclusive). No cap — buy as many credits as you can sell. Chapters 4 and 5 stay yours, because those need real data. First project free."
 
 Then stop talking and demo on *their* laptop, using a project from *their* backlog. Never a canned sample.
 
@@ -76,7 +76,7 @@ A **credit is one complete Chapter 1–3 project** — three chapters, verified 
 | Additional credits | ₦6,000 each | Any quantity, no ceiling; ₦5,500 each once the month passes 30 credits |
 | Extra seat | ₦8,000/month | Scoped access for one writer |
 | Annual prepay | 10 months' price | Two months free |
-| **Founding rate** | **₦35,000/month for 12 months** | The same 10 credits, for **every desk that signs before 2027-06-30** — no desk cap, one plan per desk, credits non-transferable, extra credits at list — in exchange for one written testimonial and one referral. |
+| **Founding rate** | **₦35,000/month for 12 months** | The same 10 credits, for **every desk that signs by June 30, 2027 (inclusive)** — no desk cap, one plan per desk, credits non-transferable, extra credits at list — in exchange for one written testimonial and one referral. |
 
 **The desk's arithmetic, which is the whole argument:** a project it charges ₦60,000 for costs **₦6,000** in platform credits. It keeps **₦54,000 — 90%** — before its own labour on Chapters 4–5, which it charges for separately, on top. Ten projects a month is ₦60,000 out and roughly ₦600,000 of fee in.
 
@@ -109,6 +109,6 @@ Prices in this sheet are the 2026-12-04 proposal. Any change is made as a dated 
 | Pilot start date | |
 | Five projects due | |
 | Pilot fee ₦10,000 paid (date / reference) | |
-| Converting to ₦60,000/month from (or ₦35,000 founding rate, if signed before 2027-06-30) | |
+| Converting to ₦60,000/month from (or ₦35,000 founding rate, if signed by June 30, 2027 inclusive) | |
 | Agreed by (desk) | |
 | Agreed by (ScholarOS) | |

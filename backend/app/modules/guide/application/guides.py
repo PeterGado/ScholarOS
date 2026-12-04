@@ -71,11 +71,7 @@ def list_visible_guides(
     """Seeded guides plus this account's own imports - never another account's import, so an
     imported format cannot be chosen by someone it does not belong to.
     """
-    return tuple(
-        guide
-        for guide in repository.list_latest()
-        if guide.created_by_user_id is None or guide.created_by_user_id == user_id
-    )
+    return repository.list_latest_visible(user_id=user_id)
 
 
 class ListGuidesUseCase:
@@ -290,8 +286,10 @@ class SeedGuidesUseCase:
                 self._repository.add(guide, created_by_user_id=None)
             except DuplicateGuideVersionError:
                 # Two workers booting at the same time can both pass the check above; the
-                # loser's insert hits the unique constraint, and the winner's version is
-                # already the right one - skipping is correct here, not a swallowed error.
+                # loser's insert hits the unique constraint. Skip only when that exact
+                # version now exists; a slug collision alone is not a successful seed.
+                if self._repository.get_version(guide.slug, guide.version) is None:
+                    raise
                 continue
             created += 1
         self._uow.commit()

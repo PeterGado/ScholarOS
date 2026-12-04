@@ -1,5 +1,7 @@
 from datetime import UTC, datetime
 
+from sqlalchemy.exc import IntegrityError
+
 from app.core.unit_of_work import UnitOfWork
 from app.modules.agent.domain.exceptions import AgentNotFoundForUserError
 from app.modules.agent.domain.repositories import AgentRepository
@@ -65,6 +67,14 @@ class StartProjectChaptersUseCase:
         try:
             stored = self._chapters.add_all(chapters)
             self._uow.commit()
+        except IntegrityError:
+            self._uow.rollback()
+            existing = self._chapters.list_by_agent_id(agent_id)
+            if existing:
+                raise ProjectChaptersAlreadyExistError(
+                    guide_slug=existing[0].guide_slug
+                ) from None
+            raise
         except Exception:
             self._uow.rollback()
             raise

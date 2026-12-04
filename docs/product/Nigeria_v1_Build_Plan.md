@@ -17,7 +17,7 @@ The money slices are built early because they are cheap to build and expensive t
 | **1. It works internally** | Slice 6 acceptance: a generated Chapter 1 opens in Word with a working TOC, verified references, measured cost ≤ ₦150, no support needed | free customer confirmation |
 | **2. Customers confirm it** | 10 free student chapters on their own topics, ≥6 accepted by the student without help, no request needing support to get a document | first paid pilot |
 | **3. Money switches on** | Gates 1–2 passed, Slice 2 deployed, `BILLING_ENFORCEMENT` on, a replayed webhook credited exactly once | ₦10,000 pilots, `chapter_pack_1_3`, top-ups |
-| **4. Desks buy** | Slice 2 + Slice 3 (desk tenancy, isolation test against real Postgres) | desk demos, monthly plans, white-label terms |
+| **4. Desks buy** | Slice 2 + Slice 3 deployed; desk isolation test passes against real Postgres | desk demos, monthly plans, white-label terms |
 | **5. Channel** | Gates 3–4 | Slice 7 WhatsApp, then Slice 8 scale, Slice 9 hardening |
 
 Slice 1 (cost control) is the exception: it can ship at any time because it is invisible to customers — it records cost and refuses over-budget actions, it never charges anyone or delivers anything.
@@ -163,7 +163,7 @@ v1 is done when a stranger can execute the [Product Brief](Nigeria_v1_Product_Br
 
 ## Demo script (used for desks, agents, and investors)
 
-1. Open WhatsApp, send "hi" to the business number, receive the free topic + outline offer.
+1. Open ScholarOS in the web app and start a project from the desk's topic. (The WhatsApp flow is a later Slice 7 channel, not a prerequisite for the desk demo.)
 2. Pick a real topic (from the desk's own backlog), choose the department guide, upload three PDFs.
 3. Generate Chapter 1: show the draft, the claim → source list, the reference badges.
 4. Pay ₦2,500 with a transfer; show credits deducted in the ledger view.
@@ -173,7 +173,7 @@ v1 is done when a stranger can execute the [Product Brief](Nigeria_v1_Product_Br
 
 Total time target: **under 15 minutes**, on a phone, on mobile data.
 
-Steps 4–5 and 7 need Slice 2 and Slice 3 deployed. Until Gate 1 (it works) and Gate 3 (money on) pass, demo steps 1–3 and 6 only — never show a payment step the product cannot complete.
+Steps 4–5 and 7 need Slice 2 and Slice 3 deployed and Gate 3 passed. Steps 1–3 and 6 are permitted only after Gate 1 passes. Desk demos must also wait for Gate 4; step 1 uses the web app until the WhatsApp flow ships in Slice 7. Never show a payment step the product cannot complete.
 
 ---
 

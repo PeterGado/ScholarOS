@@ -38,6 +38,13 @@ class _MemoryGuideRepository:
             )
         )
 
+    def list_latest_visible(self, *, user_id: int) -> tuple[GuideDefinition, ...]:
+        return tuple(
+            guide
+            for guide in self.list_latest()
+            if guide.created_by_user_id is None or guide.created_by_user_id == user_id
+        )
+
     def get_latest(self, slug: str) -> GuideDefinition | None:
         versions = self.guides.get(slug)
         return versions[-1] if versions else None
@@ -133,6 +140,13 @@ def test_two_rules_at_the_same_order_in_one_chapter_are_rejected():
     clash = GuideRule("ch1.b", 1, "Ch1: B", "Write B.", 1)
     with pytest.raises(InvalidGuideError, match="two rules at order 1"):
         validate_definition(_definition(rules=(*_definition().rules, clash)))
+
+
+def test_duplicate_rule_names_are_rejected():
+    duplicate = GuideRule("ch2.duplicate", 2, "Ch1: A", "Write another section.", 2)
+
+    with pytest.raises(InvalidGuideError, match=r"duplicate rule name 'Ch1: A'"):
+        validate_definition(_definition(rules=(*_definition().rules, duplicate)))
 
 
 def test_import_payload_names_the_field_that_is_wrong():

@@ -16,6 +16,11 @@ class GuideRepository(Protocol):
         chooser shows."""
         ...
 
+    def list_latest_visible(self, *, user_id: int) -> tuple[GuideDefinition, ...]:
+        """Every latest guide visible to one account, filtered by storage before definitions
+        are loaded."""
+        ...
+
     def get_latest(self, slug: str) -> GuideDefinition | None:
         """The highest version of one guide, or None when the slug is unknown."""
         ...

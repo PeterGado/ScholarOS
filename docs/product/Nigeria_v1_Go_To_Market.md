@@ -32,19 +32,19 @@ The commercial path is therefore **the informal supply side**, which already has
 
 The existing competitor is also the best customer. A centre near a campus handles 10–40 projects a season, charges ₦50,000–100,000, and is capacity-limited by how fast one person can type, format and chase references.
 
-**Pitch (30 seconds):** "You charge ₦60k a project. I can cut the writing and formatting to under an hour, with references checked and the department format already applied, so you take five times the clients with the same staff. ₦60k a month, ten projects — ₦35k for every desk that signs before July, no cap on how many. Chapters 4 and 5 stay yours: that's the part that needs real data. First project free."
+**Pitch (30 seconds):** "You charge ₦60k a project. I can cut the writing and formatting to under an hour, with references checked and the department format already applied, so you take five times the clients with the same staff. ₦60k a month, ten projects — ₦35k for every desk that signs by June 30, 2027 (inclusive), no cap on how many. Chapters 4 and 5 stay yours: that's the part that needs real data. First project free."
 
 **Motion:**
 - List every centre within 3 km of 3 target campuses (walk the street; they cluster near gates and photocopy shops).
 - Demo on *their* laptop with a project from *their* backlog — never a canned sample.
 - Offer a paid pilot at ₦10,000 for 5 projects, then convert to the monthly plan.
-- Target: 10 paying desks within 60 days; 25 by day 120. These are targets, not caps: the price sheet limits nothing, and the founding window runs to 2027-06-30 for any desk that signs inside it.
+- Target: 10 paying desks within 60 days; 25 by day 120. These are targets, not caps: the price sheet limits nothing, and the founding window runs through June 30, 2027 (inclusive).
 
 ### 3.2 Campus agents
 
 Final-year students, class reps, and the person everyone already pays to type assignments.
 
-**Terms:** 15% of a referred student's first payment only — no per-credit fee — paid monthly by transfer with balances under ₦1,000 rolling over, unique code, no upfront cost. Give them a one-page WhatsApp broadcast kit: three messages, two screenshots, one voice note.
+**Terms:** 15% of the first payment by a referred student or desk owner only — no per-credit fee or commission on a desk's students by virtue of the desk referral — paid monthly by transfer with balances under ₦1,000 rolling over, unique code, no upfront cost. Give them a one-page WhatsApp broadcast kit: three messages, two screenshots, one voice note.
 
 **Motion:** recruit 20 agents across 5 schools in the first month. Replace any agent with zero sales in 30 days.
 
@@ -107,7 +107,7 @@ Budget assumes a ₦300,000/month test spend.
 
 **Weeks 6–9 — first paid pilots and revenue**
 - Paystack live, switched on after the free-confirmation gate (Build Plan gates 1–3).
-- 20 desk demos, 5 paid pilots at ₦10,000.
+- After Build Plan Gate 4 passes (Slice 2 and Slice 3 deployed, with the Postgres isolation test passing): 20 desk demos and 5 paid pilots at ₦10,000.
 - Convert pilots to desk plans (target 10).
 - Recruit 20 campus agents; weekly leaderboard in a broadcast group.
 - 3 TikToks/week; 2 format clinics/week; Nairaland posts.
@@ -155,7 +155,9 @@ Only after the desk channel is profitable. The pitch is not "buy software"; it i
 
 ---
 
-## 9. First-30-days checklist
+## 9. First-30-selling-days checklist
+
+Start this checklist after Build Plan Gate 2 passes and no earlier than Week 6. The no-selling period in Weeks 1–5 remains in force; desk demos additionally require Gate 4, and paid pilots require Gate 3.
 
 - [ ] Landing page with the positioning line, three sample outputs, and Paystack checkout.
 - [ ] WhatsApp business number with the free-outline flow.

@@ -56,7 +56,7 @@ A **project credit** is one complete **Chapter 1–3** project: three chapters, 
 
 The two rates are **₦6,000 a credit at list** and **₦5,500 a credit** for the Studio plan, or for any account whose month passes 30 credits. Starter and the Desk plan are convenience packs at list, not discounts, so a bigger pack never costs more per credit than a smaller one.
 
-**Founding rate — no cap, date-bounded:** ₦35,000/month for the same 10 credits (₦3,500 each) for **every desk that signs before 2027-06-30**, locked for 12 months from that desk's own signup, in exchange for one written testimonial and one referral. A desk count no longer ends it; the date does, so a hundred desks signing inside the window all get the rate. It is one plan per desk and credits are not transferable between desks — that is what stops the founding rate becoming some other desk's wholesale price. Extra credits on a founding desk are bought at list.
+**Founding rate — no cap, date-bounded:** ₦35,000/month for the same 10 credits (₦3,500 each) for **every desk that signs by June 30, 2027 (inclusive)**, locked for 12 months from that desk's own signup, in exchange for one written testimonial and one referral. A desk count no longer ends it; the date does, so a hundred desks signing inside the window all get the rate. It is one plan per desk and credits are not transferable between desks — that is what stops the founding rate becoming some other desk's wholesale price. Extra credits on a founding desk are bought at list.
 
 Per-credit order: **pilot ₦2,000 < founding ₦3,500 < Studio ₦5,500 < list ₦6,000**. Top-ups sit at list deliberately, so there is no cliff to game by buying a second pack.
 
@@ -74,7 +74,7 @@ The owner does these personally and keeps the fee in full, or allocates them to 
 
 ### 2.3 Campus agents
 
-- 15% of a referred student's **first payment only** — no per-credit fee on later purchases. On a ₦7,500 pack that is ₦1,125, inside the ≤ ₦2,000 student CAC ceiling, and on a ₦60,000 desk plan it is ₦9,000, inside the ≤ ₦10,000 desk ceiling.
+- 15% of the first payment made by a referred buyer only — whether that buyer is a student or a desk owner. A referred desk owner earns commission on the desk's first payment; the desk's students are not separately commissionable just because their desk was referred. No per-credit fee applies to later purchases. On a ₦7,500 student pack this is ₦1,125, inside the ≤ ₦2,000 student CAC ceiling; on a ₦60,000 desk plan it is ₦9,000, inside the ≤ ₦10,000 desk ceiling.
 - Paid monthly by transfer; balances below ₦1,000 roll into the next month, so an agent with a single sale is paid rather than told to wait for five.
 - No inventory, no upfront cost, unique code per agent.
 
@@ -132,10 +132,10 @@ Break-even at the ≈ ₦115,000 fixed cost: **49 chapters**, or **17 Chapter 1�
 | Starter desk (5 credits) | ₦30,000 | ₦2,250 | ₦27,750 (92.5%) | 5 desks |
 | Desk plan (10 credits) | ₦60,000 | ₦4,500 | ₦55,500 (92.5%) | 3 desks |
 | Studio plan (30 credits) | ₦165,000 | ₦13,500 | ₦151,500 (92%) | 1 desk |
-| Founding desk (uncapped, to 2027-06-30) | ₦35,000 | ₦4,500 | ₦30,500 (87%) | 4 desks |
+| Founding desk (uncapped, through June 30, 2027 inclusive) | ₦35,000 | ₦4,500 | ₦30,500 (87%) | 4 desks |
 | Defence pack | ₦3,000 | ₦300 | ₦2,700 (90%) | 43 packs |
 
-Fixed costs are covered at roughly **₦124,000/month of revenue** (₦115,000 ÷ 92.5%), which at the plan's month-3 target of ₦1,295,000–1,545,000 leaves ₦1,171,000–1,421,000 before marketing and founder time. The founding rate gives up ₦25,000 a desk a month against list — ₦250,000 across ten desks, ₦2.5M across a hundred — which is exactly why a date, not a desk count, ends it: the date caps the give-away without capping the business. What it buys is the testimonials the second desk sale needs, which is cheaper than any ad that converts a desk.
+Fixed costs are covered at roughly **₦124,000/month of revenue** (₦115,000 ÷ 92.5%), which at the plan's month-3 target of ₦1,295,000–1,545,000 leaves ₦1,083,000–1,314,000 after the 7.5% variable cost on total revenue and fixed costs, before marketing and founder time. The founding rate gives up ₦25,000 a desk a month against list — ₦250,000 across ten desks, ₦2.5M across a hundred — which is exactly why a date, not a desk count, ends it: the date caps the give-away without capping the business. What it buys is the testimonials the second desk sale needs, which is cheaper than any ad that converts a desk.
 
 ---
 
@@ -163,7 +163,7 @@ Cadence: prices reviewed quarterly, on the first Monday of Jan/Apr/Jul/Oct. Any 
 
 1. **₦60,000 for 10 credits is the desk list price** — ₦6,000 a credit. Every figure in §2.2, §3, §4 and the desk sales sheet is built on that, not on the old ₦45,000.
 2. **No cap of any kind** — not on desks, not on credits, not on seats or students. Revenue is limited by sales and by human hours on Chapter 4, never by the price sheet. The founding rate is therefore ended by a date instead of a desk count (§2.2).
-3. **Extend the rate.** The founding ₦35,000 runs to 2027-06-30 for every desk that signs, locked 12 months from that desk's own signup, with extra credits at list and credits non-transferable. The old "extend it if fewer than 10 desks converted by day 60" trigger is replaced by that fixed window.
+3. **Extend the rate.** The founding ₦35,000 runs through June 30, 2027 (inclusive) for every desk that signs, locked 12 months from that desk's own signup, with extra credits at list and credits non-transferable. The old "extend it if fewer than 10 desks converted by day 60" trigger is replaced by that fixed window.
 4. **Chapters 4–5 stay human, and Chapter 4 is the reason.** A generated Chapter 4 is fabricated data, so it is never generated and never credited; it is a quoted manual service at ₦30,000–₦45,000 (§2.2), done personally or allocated to a desk.
 
 **Still open:**

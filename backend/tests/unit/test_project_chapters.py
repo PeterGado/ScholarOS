@@ -1,4 +1,5 @@
 import pytest
+from sqlalchemy.exc import IntegrityError
 
 from app.modules.agent.domain.entities import Agent
 from app.modules.agent.domain.exceptions import AgentNotFoundForUserError
@@ -49,6 +50,13 @@ class FakeGuideRepository(GuideRepository):
 
     def list_latest(self):
         return tuple(self._guides)
+
+    def list_latest_visible(self, *, user_id):
+        return tuple(
+            guide
+            for guide in self._guides
+            if guide.created_by_user_id is None or guide.created_by_user_id == user_id
+        )
 
     def get_latest(self, slug):
         return next((g for g in self._guides if g.slug == slug), None)
@@ -112,12 +120,13 @@ class FakeProjectChapterRepository(ProjectChapterRepository):
 class FakeUnitOfWork:
     def __init__(self):
         self.committed = False
+        self.rolled_back = False
 
     def commit(self):
         self.committed = True
 
     def rollback(self):
-        pass
+        self.rolled_back = True
 
 
 def _guide(*, version_id: int | None = 7, owner: int | None = None, slug: str = "test_guide"):
@@ -167,6 +176,29 @@ def test_starting_twice_refuses_to_reshape_the_project():
 
     with pytest.raises(ProjectChaptersAlreadyExistError, match="already has chapters"):
         use_case.execute(user_id=USER_ID, guide_slug="test_guide")
+
+
+def test_concurrent_chapter_start_returns_conflict_after_rolling_back():
+    class ConcurrentStartRepository(FakeProjectChapterRepository):
+        def add_all(self, chapters):
+            self.chapters.extend(chapters)
+            raise IntegrityError(
+                "INSERT INTO project_chapter", (), Exception("duplicate chapter")
+            )
+
+    chapters = ConcurrentStartRepository()
+    uow = FakeUnitOfWork()
+    use_case = StartProjectChaptersUseCase(
+        chapters,
+        FakeAgentRepository(),
+        FakeGuideRepository([_guide()]),
+        uow,
+    )
+
+    with pytest.raises(ProjectChaptersAlreadyExistError):
+        use_case.execute(user_id=USER_ID, guide_slug="test_guide")
+
+    assert uow.rolled_back
 
 
 def test_starting_with_an_unknown_guide_raises_guide_not_found():

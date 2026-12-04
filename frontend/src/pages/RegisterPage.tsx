@@ -144,7 +144,7 @@ export function RegisterPage() {
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="new-password"
               minLength={8}
-              pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}"
+              pattern="(?=.*\p{L})(?=.*\p{N}).{8,}"
               title="At least 8 characters, including a letter and a number"
               required
             />

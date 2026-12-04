@@ -90,19 +90,13 @@ class ApplySegmentTemplateUseCase:
         self._guides = guide_repository
 
     def execute(self, *, user_id: int, template_id: str) -> ApplySegmentTemplateResult:
-        template = next(
-            (
-                template
-                for template in (
-                    _to_template(guide)
-                    for guide in list_visible_guides(self._guides, user_id=user_id)
-                )
-                if template.template_id == template_id
-            ),
-            None,
-        )
-        if template is None:
+        guide = self._guides.get_latest(template_id)
+        if guide is None or (
+            guide.created_by_user_id is not None
+            and guide.created_by_user_id != user_id
+        ):
             raise SegmentTemplateNotFoundError(template_id=template_id)
+        template = _to_template(guide)
 
         result = ApplySegmentTemplateResult()
         for entry in template.entries:
