@@ -44,7 +44,7 @@ The existing competitor is also the best customer. A centre near a campus handle
 
 Final-year students, class reps, and the person everyone already pays to type assignments.
 
-**Terms:** 15% of a referred student's first payment, ₦500 per credit sold, monthly transfer, unique code, no upfront cost. Give them a one-page WhatsApp broadcast kit: three messages, two screenshots, one voice note.
+**Terms:** 15% of a referred student's first payment only — no per-credit fee — paid monthly by transfer with balances under ₦1,000 rolling over, unique code, no upfront cost. Give them a one-page WhatsApp broadcast kit: three messages, two screenshots, one voice note.
 
 **Motion:** recruit 20 agents across 5 schools in the first month. Replace any agent with zero sales in 30 days.
 
