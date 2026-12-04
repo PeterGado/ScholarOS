@@ -74,7 +74,7 @@ The owner does these personally and keeps the fee in full, or allocates them to 
 
 ### 2.3 Campus agents
 
-- 15% of the first payment made by a referred buyer only — whether that buyer is a student or a desk owner. A referred desk owner earns commission on the desk's first payment; the desk's students are not separately commissionable just because their desk was referred. No per-credit fee applies to later purchases. On a ₦7,500 student pack this is ₦1,125, inside the ≤ ₦2,000 student CAC ceiling; on a ₦60,000 desk plan it is ₦9,000, inside the ≤ ₦10,000 desk ceiling.
+- 15% of the first payment made by a referred buyer only — whether that buyer is a student or a desk owner. When the referred buyer is a desk owner, the referring agent earns commission on that desk's first payment; the desk's students are not separately commissionable just because their desk was referred. No per-credit fee applies to later purchases. On a ₦7,500 student pack this is ₦1,125, inside the ≤ ₦2,000 student CAC ceiling; on a ₦60,000 desk plan it is ₦9,000, inside the ≤ ₦10,000 desk ceiling.
 - Paid monthly by transfer; balances below ₦1,000 roll into the next month, so an agent with a single sale is paid rather than told to wait for five.
 - No inventory, no upfront cost, unique code per agent.
 
@@ -135,7 +135,7 @@ Break-even at the ≈ ₦115,000 fixed cost: **49 chapters**, or **17 Chapter 1�
 | Founding desk (uncapped, through June 30, 2027 inclusive) | ₦35,000 | ₦4,500 | ₦30,500 (87%) | 4 desks |
 | Defence pack | ₦3,000 | ₦300 | ₦2,700 (90%) | 43 packs |
 
-Fixed costs are covered at roughly **₦124,000/month of revenue** (₦115,000 ÷ 92.5%), which at the plan's month-3 target of ₦1,295,000–1,545,000 leaves ₦1,083,000–1,314,000 after the 7.5% variable cost on total revenue and fixed costs, before marketing and founder time. The founding rate gives up ₦25,000 a desk a month against list — ₦250,000 across ten desks, ₦2.5M across a hundred — which is exactly why a date, not a desk count, ends it: the date caps the give-away without capping the business. What it buys is the testimonials the second desk sale needs, which is cheaper than any ad that converts a desk.
+Fixed costs are covered at roughly **₦124,000/month of revenue** (₦115,000 ÷ 92.5%). Assuming one domestic Paystack transaction for each of the 180 paid students and 10 desks (190 transactions), fees at 1.5% plus ₦100 per transaction are ₦38,425 on ₦1,295,000 revenue and ₦42,175 on ₦1,545,000. After the existing 7.5% generation cost, ₦115,000 fixed costs, and Paystack fees, the month-3 forecast leaves **₦1,044,450–₦1,271,950** before marketing and founder time. The founding rate gives up ₦25,000 a desk a month against list — ₦250,000 across ten desks, ₦2.5M across a hundred — which is exactly why a date, not a desk count, ends it: the date caps the give-away without capping the business. What it buys is the testimonials the second desk sale needs, which is cheaper than any ad that converts a desk.
 
 ---
 

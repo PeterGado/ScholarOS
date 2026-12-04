@@ -1,4 +1,5 @@
 from dataclasses import replace
+from types import SimpleNamespace
 
 import pytest
 from sqlalchemy import event
@@ -10,7 +11,10 @@ from app.modules.guide.application.guides import SeedGuidesUseCase
 from app.modules.guide.domain.exceptions import DuplicateGuideVersionError
 from app.modules.guide.domain.seeds import SEEDED_GUIDES
 from app.modules.guide.infrastructure.models import Guide as GuideModel
-from app.modules.guide.infrastructure.repositories import SqlAlchemyGuideRepository
+from app.modules.guide.infrastructure.repositories import (
+    SqlAlchemyGuideRepository,
+    _is_unique_constraint,
+)
 
 
 @pytest.fixture()
@@ -110,6 +114,35 @@ def test_unrelated_integrity_error_from_family_insert_is_propagated(db_session):
 
     with pytest.raises(IntegrityError, match="FOREIGN KEY constraint failed"):
         repository.add(_guide("invalid_owner"), created_by_user_id=999_999)
+
+
+@pytest.mark.parametrize("constraint_name", ["uq_guide_slug", "guide_slug_key"])
+def test_guide_slug_constraint_names_are_recognized(constraint_name):
+    error = IntegrityError(
+        "INSERT INTO guide",
+        (),
+        SimpleNamespace(diag=SimpleNamespace(constraint_name=constraint_name)),
+    )
+
+    assert _is_unique_constraint(
+        error,
+        names=("uq_guide_slug", "guide_slug_key"),
+        sqlite_columns="guide.slug",
+    )
+
+
+def test_unrelated_named_integrity_constraint_is_not_recognized():
+    error = IntegrityError(
+        "INSERT INTO guide",
+        (),
+        SimpleNamespace(diag=SimpleNamespace(constraint_name="uq_unrelated")),
+    )
+
+    assert not _is_unique_constraint(
+        error,
+        names=("uq_guide_slug", "guide_slug_key"),
+        sqlite_columns="guide.slug",
+    )
 
 
 def test_visible_latest_guides_are_loaded_in_one_query(db_session):

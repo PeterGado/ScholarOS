@@ -40,10 +40,12 @@ def _to_definition(guide: GuideModel, version: GuideVersionModel) -> GuideDefini
     )
 
 
-def _is_unique_constraint(error: IntegrityError, *, name: str, sqlite_columns: str) -> bool:
+def _is_unique_constraint(
+    error: IntegrityError, *, names: tuple[str, ...], sqlite_columns: str
+) -> bool:
     constraint_name = getattr(getattr(error.orig, "diag", None), "constraint_name", None)
     if constraint_name is not None:
-        return constraint_name == name
+        return constraint_name in names
     return f"UNIQUE constraint failed: {sqlite_columns}" in str(error.orig)
 
 
@@ -129,7 +131,9 @@ class SqlAlchemyGuideRepository(GuideRepository):
             except IntegrityError as error:
                 self._session.rollback()
                 if not _is_unique_constraint(
-                    error, name="guide_slug_key", sqlite_columns="guide.slug"
+                    error,
+                    names=("uq_guide_slug", "guide_slug_key"),
+                    sqlite_columns="guide.slug",
                 ):
                     raise
                 guide = self._session.scalar(
@@ -167,7 +171,7 @@ class SqlAlchemyGuideRepository(GuideRepository):
             self._session.rollback()
             if not _is_unique_constraint(
                 error,
-                name="uq_guide_version_guide_id_version",
+                names=("uq_guide_version_guide_id_version",),
                 sqlite_columns="guide_version.guide_id, guide_version.version",
             ):
                 raise
