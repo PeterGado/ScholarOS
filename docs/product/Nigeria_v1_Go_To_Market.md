@@ -100,18 +100,20 @@ Only after organic proves the pitch and one channel shows CAC < ₦2,000 per pay
 
 Budget assumes a ₦300,000/month test spend.
 
-**Weeks 1–2 — proof**
-- 20 desk demos, 5 paid pilots at ₦10,000.
-- Landing page + Paystack live; WhatsApp number live; free outline tool working.
-- 10 SEO pages; 3 TikToks; join 20 WhatsApp groups.
+**Weeks 1–5 — build and free confirmation (no selling)**
+- Ship the product proof (Build Plan Slices 4–6) and run the free-confirmation gate: 10 student chapters on their own topics, ≥6 accepted without help.
+- Landing page + free outline tool live; WhatsApp number live; 10 SEO pages; 3 TikToks; join 20 WhatsApp groups.
+- No demo and no pilot until a generated chapter opens in Word with a working TOC, verified references and ≤ ₦150 measured cost; no paid pilot until six of ten free chapters are accepted unaided.
 
-**Weeks 3–6 — first revenue**
+**Weeks 6–9 — first paid pilots and revenue**
+- Paystack live, switched on after the free-confirmation gate (Build Plan gates 1–3).
+- 20 desk demos, 5 paid pilots at ₦10,000.
 - Convert pilots to desk plans (target 10).
 - Recruit 20 campus agents; weekly leaderboard in a broadcast group.
 - 3 TikToks/week; 2 format clinics/week; Nairaland posts.
 - Spend: ₦120k commissions, ₦80k ads test, ₦60k content, ₦40k support/airtime.
 
-**Weeks 7–12 — double down**
+**Weeks 10–12 — double down**
 - Kill the two worst channels; put 60% of budget into the best one.
 - Launch referral credit (₦1,000 per paying referral) and the ₦3,000 defence pack upsell.
 - Pre-season campaign for the next peak: topic picker + outline for students still choosing.

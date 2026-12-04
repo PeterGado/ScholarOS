@@ -4,9 +4,25 @@
 **Date:** 2026-11-30
 **Related:** [Architecture Deltas](Nigeria_v1_Architecture_Deltas.md), [Product Brief](Nigeria_v1_Product_Brief.md), [ADR-015](../adr/ADR-015_Desk_Tenancy_Commerce_and_Nigeria_First_Pricing.md)
 
-Nine slices, each independently shippable, each ending with an acceptance test that runs in CI and a changelog entry at the bottom of this file. Estimate 5–6 weeks of solo work; slices 1–6 are the sellable product, 7–9 run alongside first sales.
+Nine slices, each independently shippable, each ending with an acceptance test that runs in CI and a changelog entry at the bottom of this file. Estimate 5–6 weeks of solo work. Slice numbers are delivery order, not sales order: nothing is sold before the artifact exists and free customers have confirmed it (see Order of proof below).
 
 Rule for every slice: **no slice may break the existing suite.** `ruff check app tests alembic && mypy && pytest -q` and `npx vitest run` must be green at the end of each slice, not just at the end of the plan.
+
+## Order of proof — what must be true before money changes hands
+
+The money slices are built early because they are cheap to build and expensive to retrofit, but **nothing charges anyone until the artifact works and real customers confirm it**. Each gate is a stop: no later gate starts because a calendar date arrived.
+
+| Gate | Requires | Unlocks |
+| --- | --- | --- |
+| **1. It works internally** | Slice 6 acceptance: a generated Chapter 1 opens in Word with a working TOC, verified references, measured cost ≤ ₦150, no support needed | free customer confirmation |
+| **2. Customers confirm it** | 10 free student chapters on their own topics, ≥6 accepted by the student without help, no request needing support to get a document | first paid pilot |
+| **3. Money switches on** | Gates 1–2 passed, Slice 2 deployed, `BILLING_ENFORCEMENT` on, a replayed webhook credited exactly once | ₦10,000 pilots, `chapter_pack_1_3`, top-ups |
+| **4. Desks buy** | Slice 2 + Slice 3 (desk tenancy, isolation test against real Postgres) | desk demos, monthly plans, white-label terms |
+| **5. Channel** | Gates 3–4 | Slice 7 WhatsApp, then Slice 8 scale, Slice 9 hardening |
+
+Slice 1 (cost control) is the exception: it can ship at any time because it is invisible to customers — it records cost and refuses over-budget actions, it never charges anyone or delivers anything.
+
+Until Gate 1 passes there is no demo to give and no pilot to sell: the chat reply exists, the document does not (`app/modules/export` does not exist yet, and `app/api/routes` has no export route).
 
 ---
 
@@ -157,6 +173,8 @@ v1 is done when a stranger can execute the [Product Brief](Nigeria_v1_Product_Br
 
 Total time target: **under 15 minutes**, on a phone, on mobile data.
 
+Steps 4–5 and 7 need Slice 2 and Slice 3 deployed. Until Gate 1 (it works) and Gate 3 (money on) pass, demo steps 1–3 and 6 only — never show a payment step the product cannot complete.
+
 ---
 
 ## Changelog
@@ -164,3 +182,4 @@ Total time target: **under 15 minutes**, on a phone, on mobile data.
 | Date | Slice | Result | Gate |
 | --- | --- | --- | --- |
 | 2026-11-30 | 0 (docs) | Plan documents written; no code changed | docs only — suites not run |
+| 2026-12-04 | 0 (docs) | Sequencing corrected: order-of-proof gates inserted so billing is built early but stays off until the DOCX works and free customers confirm it; demo script stops at step 3/6 until then | docs only — suites not run |

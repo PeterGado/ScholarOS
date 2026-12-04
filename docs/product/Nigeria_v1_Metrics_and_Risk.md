@@ -10,7 +10,7 @@ The business is steered on these numbers, weekly. If a week produces no number, 
 
 ## 1. The six metrics
 
-| # | Metric | Definition | Target by month 3 | Source of truth |
+| # | Metric | Definition | Target by month 3 of selling (not building) | Source of truth |
 | --- | --- | --- | --- | --- |
 | 1 | **Paid conversion** | Paying students ÷ free-outline users, 30-day cohort | ≥ 25% | `credit_ledger` + outline events |
 | 2 | **CAC by channel** | Channel spend ÷ paying accounts attributed to it | ≤ ₦2,000 student, ≤ ₦10,000 desk | Spend sheet + agent codes |
@@ -37,6 +37,8 @@ Without #1 and #3, the pricing cannot be defended; without acquisition attributi
 ---
 
 ## 3. Kill / pivot rule
+
+**Day 0 is the first paid pilot, not the day the build starts.** The build (Build Plan Slices 1–6) and the free-confirmation gate must finish first; a clock that expires during the build measures scaffolding, not the market. If the first paid pilot lands in calendar week 6, day 60 is around calendar week 14.
 
 > **At day 60, with ≤ ₦600,000 total marketing spend: if there are fewer than 10 paying desks and fewer than 60 paying students, stop building features and fix the offer or the price.**
 
