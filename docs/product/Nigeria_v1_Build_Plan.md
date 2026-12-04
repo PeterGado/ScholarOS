@@ -25,7 +25,7 @@ Rule for every slice: **no slice may break the existing suite.** `ruff check app
 ## Slice 1 — Cost control (3 days)
 
 **Deliverable:** every AI action has a price, a token budget, and a measured cost.
-- `app/modules/billing/domain/price_table.py` — action → credit price and token budget (`chapter: 2500₦`, `references: 1500₦`, `defence_pack: 3000₦`, `reformat: 2000₦`).
+- `app/modules/billing/domain/price_table.py` — action → credit price and token budget (`chapter: 2500₦`, `references: 1500₦`, `defence_pack: 3000₦`, `reformat: 2000₦`), plus the fixed monthly desk SKUs (`starter: 30000₦`, `desk: 60000₦`, `studio: 165000₦`, `founding_desk: 35000₦`, `extra_credit: 6000₦`, `volume_credit: 5500₦`) with **no cap on credits, seats, desks or students**, and **no `chapters_4_5` entry**, because those are never a credit — they are quoted manual work, priced per job outside the ledger.
 - `app/ai/model_router.py` — cheap model for extraction/summarisation/formatting; premium only for paid drafting; refuses premium when the action's price cannot cover the estimated cost.
 - `app/ai/token_estimate.py` — per-action budget enforcement before the provider call.
 - `app/modules/writing/domain/conversation_context.py` — summarise instead of resending full history.

@@ -21,6 +21,8 @@ The business is steered on these numbers, weekly. If a week produces no number, 
 
 Supporting numbers worth watching but not steering on: refund rate (target < 5%), average time to first DOCX, WhatsApp-to-web mix, sources uploaded per project (a proxy for whether grounding is understood).
 
+The agent commission fits inside these ceilings: 15% of a first payment is ₦1,125 on the ₦7,500 pack and ₦9,000 on a ₦60,000 desk plan, so the student and desk ceilings above are not breached by the channel that spends them.
+
 ---
 
 ## 2. Instrumentation required
@@ -37,6 +39,8 @@ Without #1 and #3, the pricing cannot be defended; without acquisition attributi
 ## 3. Kill / pivot rule
 
 > **At day 60, with ≤ ₦600,000 total marketing spend: if there are fewer than 10 paying desks and fewer than 60 paying students, stop building features and fix the offer or the price.**
+
+This is a viability test, not a cap. No price or plan limit is imposed on desks, credits, seats or students, and the founding window runs to 2027-06-30 — but the day-60 number still has to be met, because no desk cap means scale has to come from somewhere real.
 
 What "fix" means, in order:
 1. Re-interview 5 desks that did not convert and 5 students who used the free tool but did not pay. Record the exact objection.
@@ -88,7 +92,7 @@ Rules for the meeting with yourself: no metric is "roughly" anything; if a numbe
 
 ## 6. What "good" looks like at month 6
 
-- 25 paying desks, 400 paying students cumulative, ₦1.5–2.5M monthly revenue, cost per chapter ≤ ₦150, CAC ≤ ₦1,500 blended.
+- 25 paying desks, 400 paying students cumulative, ₦1.5–2.5M monthly revenue, cost per chapter ≤ ₦150, CAC ≤ ₦1,500 blended. At ₦60,000 a desk, 25 desks are ₦1.5M on their own, so hitting the bottom of the range depends on the desk mix rather than on volume of students. There is no cap above the range: a hundred desks is ₦6M a month and nothing in the price sheet stops it — only writer capacity and sales do.
 - Two channels producing reliably (desks and one organic channel), one being tested.
 - The desk channel is at least 40% of revenue, because it is the only one that does not require daily content production.
 - If those hold, the next decision is expansion (Ghana, Kenya, Philippines) or depth (institutional compliance reporting) — with the same engine, and with evidence instead of a hunch.

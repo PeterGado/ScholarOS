@@ -2,6 +2,9 @@
 
 **Status:** Proposed — awaiting project-owner approval
 **Date:** 2026-11-30
+**Revised:** 2026-12-04 — a credit is now **Chapter 1–3 only**; Chapters 4–5 are manual desk work and are no longer sold or credited. The desk ladder is rebuilt in §2.2/§4 and the open questions are renumbered in §7.
+**Revised:** 2026-12-04 (second revision) — the desk plan is repriced at **₦60,000 for 10 credits (₦6,000 each)**; the desk cap is removed in favour of a date-bounded founding rate; Chapters 4–5 become a priced manual service. §2.1, §2.2, §3.1, §3.3, §4 and §7 are rebuilt on that basis.
+**Revised:** 2026-12-04 (third revision) — the Chapter 1–3 student pack rises from **₦6,000 to ₦7,500** (₦2,500 a chapter, the same as à-la-carte) so it stops equalling the desk's own ₦6,000 cost; a **₦9,000-a-credit value ceiling** is stated for the first time; the campus-agent fee becomes **15% of the first payment only**. §2.1, §2.3, §3.1, §3.3, §4 and §7 are rebuilt on that basis.
 **Related:** [Product Brief](Nigeria_v1_Product_Brief.md), [Architecture Deltas](Nigeria_v1_Architecture_Deltas.md), [Metrics and Risk](Nigeria_v1_Metrics_and_Risk.md)
 
 ---
@@ -21,31 +24,58 @@ Every price below is justified as "a fraction of the writer's fee for something 
 | Offer | Price | Includes |
 | --- | --- | --- |
 | Chapter 1 / 2 / 3 | ₦2,500 each | Grounded draft, references, guide formatting, 1 regeneration |
-| Chapter 4 / 5 | ₦3,500 each | Same, plus results/discussion structure |
-| Project pack, Ch. 1–3 | ₦15,000 | All three chapters, ₦3,000 cheaper than à la carte |
-| Project pack, Ch. 1–5 | ₦25,000 | All five chapters |
+| Project pack, Ch. 1–3 | ₦7,500 | All three chapters at the same ₦2,500 a chapter as à-la-carte, one regeneration each, one DOCX |
 | Verified reference list | ₦1,500 | DOI checked against Crossref, APA 7 / Harvard, flagged entries removed |
 | Defence pack | ₦3,000 | 20 likely questions + answers from the project's own content, slide outline |
 | Reformat an existing project | ₦2,000 | Guide compliance, TOC, references; no generation |
 | Topic shortlist + Chapter 1 outline | **Free** | The acquisition hook; no phone verification beyond OTP |
+| Chapters 4–5 | **Not sold** | They need the student's own data (questionnaires, interviews, SPSS output) and are the highest integrity risk in the product. The student writes them, or a desk does them as manual paid work. |
 
-Regenerations: one included per chapter; further regenerations ₦500 each. This is the guard against a single credit being used as unlimited compute.
+The earlier ₦15,000 Chapter 1–3 pack was **above** the ₦7,500 à-la-carte price for the same three chapters, and the ₦25,000 Chapter 1–5 pack was above ₦22,000 — both were arithmetic errors, corrected here rather than carried forward.
+
+**The pack is ₦7,500 — the same ₦2,500 a chapter as à-la-carte, and a quarter above the desk's ₦6,000 credit, deliberately.** At ₦6,000 the pack and the desk's own cost were the same number, so a desk's client could buy direct for exactly what the desk pays, and the pack quietly undercut the only channel that pays monthly. That is a pricing error rather than a discount strategy: the ₦1,500 bundle discount is given up, and what the pack still gives the student is one payment, one regeneration per chapter and one DOCX. The number to watch is whether students now go à-la-carte instead; if they do, the pack is the thing to retire, not the desk plan.
+
+**The value ceiling is ₦9,000 a credit — ₦3,000 a chapter, ₦9,000 a pack — and it is the writer's low end, not "whatever the margin allows".** Above ₦9,000 the desk's own alternative is a writer at ₦3,500–5,000 a chapter who also absorbs the quality risk, and the product's promise — speed, formatting, verified references — stops covering the difference. At ₦7,500 the desk is 29–50% below the writer's range; at ₦9,000 it is 14–40% below; above ₦10,500 it is no longer cheaper at all. That is why 92.5% at the desk plan and 94% at the pack are not the numbers that set the price, and why a fatter margin is not automatically money left on the table.
+
+Regenerations: one included per chapter; further regenerations ₦500 each. This is the guard against a single credit being used as unlimited compute. Chapters 4–5 sit outside the ledger entirely — no credit buys them — which is what keeps cost per credit bounded at three chapters (≤ ₦450).
 
 ### 2.2 Desks (project centres, cyber cafés, freelance writers)
 
+A **project credit** is one complete **Chapter 1–3** project: three chapters, verified references, guide formatting and DOCX export. A credit is never half-consumed, does not roll over more than one month, and **never buys Chapters 4–5**.
+
 | Offer | Price | Includes |
 | --- | --- | --- |
-| Desk plan | **₦45,000/month** | 30 project credits, 3 seats (owner + 2 writers), white-label header, per-client isolation, DOCX export |
-| Additional project credit | ₦1,800 | Bought in packs of 10 (₦18,000) |
+| Starter desk | ₦30,000/month | 5 credits (₦6,000 each), 2 seats, per-client isolation, DOCX export |
+| **Desk plan** | **₦60,000/month** | 10 credits (₦6,000 each), 3 seats (owner + 2 writers), white-label header, per-client isolation, DOCX export |
+| Studio plan | ₦165,000/month | 30 credits (₦5,500 each), 5 seats, everything in the desk plan |
+| Additional credit | ₦6,000 | Any quantity, no ceiling; **₦5,500** each once the month passes 30 credits |
 | Extra seat | ₦8,000/month | Writer login with scoped access |
-| Annual prepay | ₦450,000/year | 2 months free; cash-flow friendly for the desk |
+| Annual prepay | 10 months' price | 2 months free; cash-flow friendly for the desk |
 
-A **project credit** is one complete Chapter 1–3 generation plus references and export. Chapters 4–5 consume half a credit each. A desk charging its own clients ₦50,000–100,000 per project, at ₦1,800 of platform cost, keeps roughly 96% of the fee before its own labour — which is the entire sales argument.
+**Nothing is capped.** No limit on how many desks pay, on how many credits a desk buys in a month, on seats beyond the included ones, or on the students a desk serves. Revenue therefore scales with desks and with credits bought; the only ceiling in the business is human hours on Chapters 4–5.
+
+The two rates are **₦6,000 a credit at list** and **₦5,500 a credit** for the Studio plan, or for any account whose month passes 30 credits. Starter and the Desk plan are convenience packs at list, not discounts, so a bigger pack never costs more per credit than a smaller one.
+
+**Founding rate — no cap, date-bounded:** ₦35,000/month for the same 10 credits (₦3,500 each) for **every desk that signs before 2027-06-30**, locked for 12 months from that desk's own signup, in exchange for one written testimonial and one referral. A desk count no longer ends it; the date does, so a hundred desks signing inside the window all get the rate. It is one plan per desk and credits are not transferable between desks — that is what stops the founding rate becoming some other desk's wholesale price. Extra credits on a founding desk are bought at list.
+
+Per-credit order: **pilot ₦2,000 < founding ₦3,500 < Studio ₦5,500 < list ₦6,000**. Top-ups sit at list deliberately, so there is no cliff to game by buying a second pack.
+
+**The desk's arithmetic, which is the whole sales argument:** a project the desk charges **₦60,000** for costs **₦6,000** in platform credits. It keeps **₦54,000 (90%)** before its own labour on Chapters 4–5, which it charges for separately, on top; at the founding rate it keeps ₦56,500 (94%). Ten projects a month is ₦60,000 out and about ₦600,000 of fee in. On the old ₦45,000-for-10 plan that project cost ₦4,500 and on the older still ₦1,500 — 2.5% of the fee — which taught the desk to treat the product as a rounding error and gave it no reason to buy a second seat. At ₦6,000 it is a line in the account, which is the point.
+
+**Chapters 4–5 are the desk's, not ours — and Chapter 4 is the reason.** Chapter 4 needs genuine, valid data: questionnaire administration, collation, SPSS/Excel analysis and interpretation. A generated Chapter 4 is fabricated data, which is the single fastest way to end this business, so it is never generated, never credited and never sold as a chapter. It is a **quoted manual service**:
+
+| Manual work | Proposal price | Basis |
+| --- | --- | --- |
+| Chapter 4 — data collation, analysis, interpretation | ₦30,000–₦45,000 | 6–10 hours of real data work at ₦3,000–₦5,000 an hour, plus software |
+| Chapter 5 — summary, conclusions, recommendations | ₦8,000–₦15,000 | 2–3 hours drawn from the Chapter 4 output |
+| Chapters 4–5 together | ₦35,000–₦55,000 | The two lines above, quoted as one job |
+
+The owner does these personally and keeps the fee in full, or allocates them to a desk. This is the trade the pitch rests on: **we take the bottleneck — the blank page, the typing, the formatting, the references — and leave the data and the judgement**, because those are the two things that cannot be automated without lying. Human hours are the only cap: 2–4 Chapter 4 jobs a month if done personally, or one desk writer seat each.
 
 ### 2.3 Campus agents
 
-- 15% of a referred student's first payment, plus ₦500 per credit they sell.
-- Paid monthly by transfer, minimum ₦5,000.
+- 15% of a referred student's **first payment only** — no per-credit fee on later purchases. On a ₦7,500 pack that is ₦1,125, inside the ≤ ₦2,000 student CAC ceiling, and on a ₦60,000 desk plan it is ₦9,000, inside the ≤ ₦10,000 desk ceiling.
+- Paid monthly by transfer; balances below ₦1,000 roll into the next month, so an agent with a single sale is paid rather than told to wait for five.
 - No inventory, no upfront cost, unique code per agent.
 
 ### 2.4 What is never done
@@ -68,7 +98,7 @@ Planning rate: **₦1,500 = $1** (review quarterly; see §6).
 | Retries / overhead | ×1.6 on the above | $0.023 | ₦35 |
 | **Target all-in** | | **≤ $0.10** | **≤ ₦150** |
 
-At the target, a ₦2,500 chapter carries **94% gross margin**, a ₦15,000 pack **97%**, and a desk project credit at ₦1,800 **92%**. If a premium model is used for drafting, cost rises to roughly ₦350–500 per chapter — which is why the rule in §3.2 exists.
+At the target, a ₦2,500 chapter carries **94% gross margin**, a ₦7,500 Chapter 1–3 pack **94%**, a ₦60,000 desk plan (10 credits) **92.5%**, a ₦165,000 Studio plan **92%**, and the ₦35,000 founding desk **87%**. One credit is three chapters, so the ceiling is **₦450 of cost per credit** — 7.5% of a ₦6,000 credit — and that number is what makes the price defensible rather than aspirational. If a premium model is used for drafting, cost rises to roughly ₦350–500 per chapter — which is why the rule in §3.2 exists.
 
 ### 3.2 The hard rule
 
@@ -89,7 +119,7 @@ Implementation: every AI-triggering use case already passes `AiUsageGuard.check`
 | Support / airtime | ₦40,000 | Founder-run, WhatsApp-first |
 | **Total before marketing** | **≈ ₦115,000** | |
 
-Break-even: **≈ 46 chapters/month**, or **3 desk plans**, or **8 project packs**. That is the number that matters in month one.
+Break-even at the ≈ ₦115,000 fixed cost: **49 chapters**, or **17 Chapter 1–3 packs**, or **3 desk plans at list**, or **4 founding desks**, or **5 Starter desks**, or **1 Studio plan**. That is about **₦124,000 of revenue** at a 92.5% blended margin, and the desk route is the shortest by a wide margin — which is why it is the first channel and why the founding rate is worth extending.
 
 ---
 
@@ -98,12 +128,14 @@ Break-even: **≈ 46 chapters/month**, or **3 desk plans**, or **8 project packs
 | Offer | Price | Variable cost | Gross margin | Break-even at fixed cost |
 | --- | --- | --- | --- | --- |
 | Chapter | ₦2,500 | ₦150 | ₦2,350 (94%) | 49 chapters |
-| Project pack Ch. 1–3 | ₦15,000 | ₦450 | ₦14,550 (97%) | 8 packs |
-| Project pack Ch. 1–5 | ₦25,000 | ₦900 | ₦24,100 (96%) | 5 packs |
-| Desk plan | ₦45,000 | ₦5,400 (30 credits) | ₦39,600 (88%) | 3 desks |
+| Project pack Ch. 1–3 | ₦7,500 | ₦450 | ₦7,050 (94%) | 17 packs |
+| Starter desk (5 credits) | ₦30,000 | ₦2,250 | ₦27,750 (92.5%) | 5 desks |
+| Desk plan (10 credits) | ₦60,000 | ₦4,500 | ₦55,500 (92.5%) | 3 desks |
+| Studio plan (30 credits) | ₦165,000 | ₦13,500 | ₦151,500 (92%) | 1 desk |
+| Founding desk (uncapped, to 2027-06-30) | ₦35,000 | ₦4,500 | ₦30,500 (87%) | 4 desks |
 | Defence pack | ₦3,000 | ₦300 | ₦2,700 (90%) | 43 packs |
 
-Fixed costs are covered at roughly **₦150,000/month of revenue**, which at the plan's month-3 target of ₦450,000–700,000 leaves ₦300,000–550,000 before marketing and founder time.
+Fixed costs are covered at roughly **₦124,000/month of revenue** (₦115,000 ÷ 92.5%), which at the plan's month-3 target of ₦1,295,000–1,545,000 leaves ₦1,171,000–1,421,000 before marketing and founder time. The founding rate gives up ₦25,000 a desk a month against list — ₦250,000 across ten desks, ₦2.5M across a hundred — which is exactly why a date, not a desk count, ends it: the date caps the give-away without capping the business. What it buys is the testimonials the second desk sale needs, which is cheaper than any ad that converts a desk.
 
 ---
 
@@ -125,8 +157,25 @@ Cadence: prices reviewed quarterly, on the first Monday of Jan/Apr/Jul/Oct. Any 
 
 ---
 
-## 7. Open questions for the owner
+## 7. Answers recorded, questions still open
 
-1. Is ₦2,500/chapter the right trial price, or should the first 50 customers get ₦1,500 to accelerate proof?
-2. Should desks be allowed to hide the ScholarOS name entirely (full white-label, custom domain later), or keep a "Powered by" line for referral?
-3. Do we charge desks the ₦45,000 monthly even in their off-season, or offer a 3-month "season pass" at ₦110,000?
+**Answered by the owner, 2026-12-04:**
+
+1. **₦60,000 for 10 credits is the desk list price** — ₦6,000 a credit. Every figure in §2.2, §3, §4 and the desk sales sheet is built on that, not on the old ₦45,000.
+2. **No cap of any kind** — not on desks, not on credits, not on seats or students. Revenue is limited by sales and by human hours on Chapter 4, never by the price sheet. The founding rate is therefore ended by a date instead of a desk count (§2.2).
+3. **Extend the rate.** The founding ₦35,000 runs to 2027-06-30 for every desk that signs, locked 12 months from that desk's own signup, with extra credits at list and credits non-transferable. The old "extend it if fewer than 10 desks converted by day 60" trigger is replaced by that fixed window.
+4. **Chapters 4–5 stay human, and Chapter 4 is the reason.** A generated Chapter 4 is fabricated data, so it is never generated and never credited; it is a quoted manual service at ₦30,000–₦45,000 (§2.2), done personally or allocated to a desk.
+
+**Still open:**
+
+5. Is ₦2,500/chapter the right direct-student price, or should the first 50 customers get ₦1,500 to accelerate proof? **Assumed for now:** ₦2,500 — the desk pitch is the proof, not a discount.
+6. Full white-label, or a "Powered by ScholarOS" line for referral? **Assumed for now:** full white-label at Studio and above, "Powered by" below it.
+7. Monthly billing in the off-season, or a 3-month season pass? **Assumed for now:** monthly only — the extended founding window (§2.2) is the seasonality answer.
+8. Is ₦35,000 or ₦45,000 the right manual price for Chapter 4? **Assumed for now:** quote ₦35,000, and never below ₦30,000.
+
+**Settled in this third revision, 2026-12-04 — the consistency pass:**
+
+9. **The student pack is ₦7,500, not ₦6,000.** At ₦6,000 it equalled the desk's own credit cost and a desk's client could buy direct at the desk's price; ₦7,500 is the à-la-carte total and a quarter above the desk's credit. The ₦1,500 bundle discount is given up rather than funded by the desk channel.
+10. **The value ceiling is ₦9,000 a credit** (₦3,000 a chapter, ₦9,000 a pack), the writer's low end; no repricing above it is a leak, and the margin percentage never sets the price.
+11. **Campus agents earn 15% of the referred student's first payment only** — ₦1,125 on a ₦7,500 pack, ₦9,000 on a ₦60,000 desk plan — instead of 15% plus ₦500 a credit, which put a pack at ₦2,625, above the ≤ ₦2,000 student CAC ceiling in [Metrics and Risk](Nigeria_v1_Metrics_and_Risk.md) #2, and left a single sale below the ₦5,000 monthly payout floor; balances below ₦1,000 now roll over.
+12. **The funnel's ₦2,500 average was one chapter a student** and contradicted the ≥ 2.1 chapters per paying student in Metrics #3; [Go To Market](Nigeria_v1_Go_To_Market.md) §6 now uses ₦5,250 a student and ₦1,295,000 a month, with a blended CAC of about ₦1,600 on ₦300,000 of test spend.

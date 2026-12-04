@@ -32,13 +32,13 @@ The commercial path is therefore **the informal supply side**, which already has
 
 The existing competitor is also the best customer. A centre near a campus handles 10–40 projects a season, charges ₦50,000–100,000, and is capacity-limited by how fast one person can type, format and chase references.
 
-**Pitch (30 seconds):** "You charge ₦60k a project. I can cut the writing and formatting to under an hour, with references checked and the department format already applied, so you take five times the clients with the same staff. ₦45k a month, 30 projects. First project free."
+**Pitch (30 seconds):** "You charge ₦60k a project. I can cut the writing and formatting to under an hour, with references checked and the department format already applied, so you take five times the clients with the same staff. ₦60k a month, ten projects — ₦35k for every desk that signs before July, no cap on how many. Chapters 4 and 5 stay yours: that's the part that needs real data. First project free."
 
 **Motion:**
 - List every centre within 3 km of 3 target campuses (walk the street; they cluster near gates and photocopy shops).
 - Demo on *their* laptop with a project from *their* backlog — never a canned sample.
 - Offer a paid pilot at ₦10,000 for 5 projects, then convert to the monthly plan.
-- Target: 10 paying desks within 60 days; 25 by day 120.
+- Target: 10 paying desks within 60 days; 25 by day 120. These are targets, not caps: the price sheet limits nothing, and the founding window runs to 2027-06-30 for any desk that signs inside it.
 
 ### 3.2 Campus agents
 
@@ -91,7 +91,7 @@ Only after organic proves the pitch and one channel shows CAC < ₦2,000 per pay
 **Objections and answers:**
 - *"Is this AI? My school will catch me."* → You review and edit; we give you structure, references and formatting, plus a provenance page showing every source. No detector-evasion features exist in the product.
 - *"Will it sound like me?"* → Upload two of your past write-ups; the style profile is used on every draft.
-- *"₦25k is a lot."* → A writer charges ₦50k–100k and takes six weeks; this is half the price, same day, and you keep control of the argument.
+- *"₦7,500 is a lot."* → A writer charges ₦50k–100k and takes six weeks; this is 7–15% of that price, same day, and you keep control of the argument.
 - *"What if my department has a special format?"* → Pick your guide; if it is missing, send it and we add it within 48 hours.
 
 ---
@@ -129,9 +129,9 @@ Budget assumes a ₦300,000/month test spend.
 | Landing or WhatsApp conversations | 3,000 | 10% click-through |
 | Free outlines | 600 | 20% of visitors |
 | Paid students | 180 | 30% of free users |
-| Revenue from students | ₦450,000 | ₦2,500 average |
-| Desk revenue | ₦225,000 | 5 desks × ₦45,000 |
-| **Total** | **₦675,000/month** | Blended CAC ≤ ₦1,500 |
+| Revenue from students | ₦945,000 | ₦5,250 average — 2.1 chapters at ₦2,500, the metric #3 floor, not one chapter |
+| Desk revenue | ₦350,000 | 10 desks × ₦35,000 founding rate |
+| **Total** | **₦1,295,000/month** | ₦1,545,000 at list (₦945,000 + 10 desks × ₦60,000); blended CAC ≈ ₦1,600 (₦300,000 test spend ÷ 190 paying accounts) |
 
 If desks convert faster than students (common in this market), the mix shifts and CAC falls — desks cost one demo, not one ad impression.
 
