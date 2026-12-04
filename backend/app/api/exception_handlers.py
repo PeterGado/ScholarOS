@@ -50,6 +50,11 @@ from app.modules.document.domain.exceptions import (
     TooManyResearchDocumentsError,
     WebPageFetchFailedError,
 )
+from app.modules.guide.domain.exceptions import (
+    DuplicateGuideVersionError,
+    GuideNotFoundError,
+    InvalidGuideError,
+)
 from app.modules.project.domain.exceptions import (
     InvalidProjectTitleError,
     InvalidProjectTopicError,
@@ -209,6 +214,9 @@ def register_exception_handlers(app: FastAPI) -> None:
     app.add_exception_handler(DuplicateWritingSegmentNameError, _handle_conflict)
     app.add_exception_handler(TooManyWritingSegmentsError, _handle_conflict)
     app.add_exception_handler(SegmentTemplateNotFoundError, _handle_not_found)
+    app.add_exception_handler(GuideNotFoundError, _handle_not_found)
+    app.add_exception_handler(InvalidGuideError, _handle_invalid_input)
+    app.add_exception_handler(DuplicateGuideVersionError, _handle_conflict)
     app.add_exception_handler(ConversationNotFoundError, _handle_not_found)
     app.add_exception_handler(ChatReplyWorkItemNotFoundError, _handle_not_found)
     app.add_exception_handler(ChatReplyCannotBeRetriedError, _handle_conflict)

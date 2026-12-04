@@ -198,6 +198,10 @@ def _register_all_models() -> None:
     from app.modules.document.infrastructure.models import (
         ResearchDocument,  # noqa: F401
     )
+    from app.modules.guide.infrastructure.models import (  # noqa: F401
+        Guide,
+        GuideVersion,
+    )
     from app.modules.knowledge.infrastructure.models import (  # noqa: F401
         ChunkEvidenceLink,
         KnowledgeChunk,

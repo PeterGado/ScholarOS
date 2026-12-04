@@ -59,6 +59,13 @@ from app.modules.document.domain.ports import ContentStore
 from app.modules.document.infrastructure.repositories import (
     SqlAlchemyDocumentRepository,
 )
+from app.modules.guide.application.guides import (
+    ImportGuideUseCase,
+    ListGuidesUseCase,
+    PreviewGuideUseCase,
+    SeedGuidesUseCase,
+)
+from app.modules.guide.infrastructure.repositories import SqlAlchemyGuideRepository
 from app.modules.knowledge.application.retrieval import SearchKnowledgeUseCase
 from app.modules.knowledge.infrastructure.repositories import (
     SqlAlchemyChunkEvidenceLinkRepository,
@@ -629,6 +636,36 @@ def get_create_writing_segment_use_case(
 
 def get_list_segment_templates_use_case() -> ListSegmentTemplatesUseCase:
     return ListSegmentTemplatesUseCase()
+
+
+def get_guide_repository(db: Session = Depends(get_db)) -> SqlAlchemyGuideRepository:
+    return SqlAlchemyGuideRepository(db)
+
+
+def get_list_guides_use_case(
+    guide_repository: SqlAlchemyGuideRepository = Depends(get_guide_repository),
+) -> ListGuidesUseCase:
+    return ListGuidesUseCase(guide_repository)
+
+
+def get_preview_guide_use_case(
+    guide_repository: SqlAlchemyGuideRepository = Depends(get_guide_repository),
+) -> PreviewGuideUseCase:
+    return PreviewGuideUseCase(guide_repository)
+
+
+def get_import_guide_use_case(
+    guide_repository: SqlAlchemyGuideRepository = Depends(get_guide_repository),
+    unit_of_work: SqlAlchemyUnitOfWork = Depends(get_unit_of_work),
+) -> ImportGuideUseCase:
+    return ImportGuideUseCase(guide_repository, unit_of_work)
+
+
+def get_seed_guides_use_case(
+    guide_repository: SqlAlchemyGuideRepository = Depends(get_guide_repository),
+    unit_of_work: SqlAlchemyUnitOfWork = Depends(get_unit_of_work),
+) -> SeedGuidesUseCase:
+    return SeedGuidesUseCase(guide_repository, unit_of_work)
 
 
 def get_apply_segment_template_use_case(
