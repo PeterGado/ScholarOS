@@ -20,6 +20,9 @@ from app.core.middleware import MaxBodySizeMiddleware
 from app.core.rate_limit import limiter
 from app.database import session as db_session_module
 from app.database.session import init_db, verify_schema
+from app.database.unit_of_work import SqlAlchemyUnitOfWork
+from app.modules.guide.application.guides import SeedGuidesUseCase
+from app.modules.guide.infrastructure.repositories import SqlAlchemyGuideRepository
 from app.workers.executor import WorkItemExecutorLoop
 from app.workers.health import QueueHealthMonitor
 from app.workers.retention import DataRetentionJob
@@ -48,6 +51,18 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # naming a missing column dies with a bare `no such column`, attributed to whichever
     # unrelated feature happened to run it first. This names the drift and the fix instead.
     verify_schema()
+
+    # Guide catalogue (Build Plan Slice 4): the five Nigerian formats and the FELC example,
+    # loaded once per version. Idempotent and additive, so a restart can never change what a
+    # project already generated with; a seed failure is a configuration problem worth seeing,
+    # not something to swallow here.
+    guide_db = db_session_module.SessionLocal()
+    try:
+        SeedGuidesUseCase(
+            SqlAlchemyGuideRepository(guide_db), SqlAlchemyUnitOfWork(guide_db)
+        ).execute()
+    finally:
+        guide_db.close()
 
     # Single-user credential provisioning (ADR-010 Decision item 1; Stage 4). A no-op if
     # AUTH_USERNAME/AUTH_PASSWORD_HASH aren't configured yet - acceptable before Stage 6 makes

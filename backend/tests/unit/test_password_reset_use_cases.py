@@ -189,9 +189,9 @@ def test_a_valid_token_resets_the_password_and_ends_all_sessions():
         expires_at=datetime.now(UTC) + timedelta(hours=1),
     )
 
-    use_case.execute(raw_token="raw-token", new_password="a-new-strong-password")
+    use_case.execute(raw_token="raw-token", new_password="a-new-strong-password1")
 
-    assert verify_password("a-new-strong-password", user_account.password_hashes[7])
+    assert verify_password("a-new-strong-password1", user_account.password_hashes[7])
     assert token.used_at is not None
     assert sessions.ended_all_for_user == [7]
     assert uow.committed is True
@@ -201,7 +201,7 @@ def test_an_unknown_token_is_rejected():
     use_case, *_ = _build_confirm_use_case()
 
     with pytest.raises(InvalidResetTokenError):
-        use_case.execute(raw_token="never-issued", new_password="a-new-strong-password")
+        use_case.execute(raw_token="never-issued", new_password="a-new-strong-password1")
 
 
 def test_an_expired_token_is_rejected():
@@ -212,7 +212,7 @@ def test_an_expired_token_is_rejected():
     )
 
     with pytest.raises(InvalidResetTokenError):
-        use_case.execute(raw_token="raw-token", new_password="a-new-strong-password")
+        use_case.execute(raw_token="raw-token", new_password="a-new-strong-password1")
 
 
 def test_an_already_used_token_cannot_be_replayed():
@@ -224,7 +224,7 @@ def test_an_already_used_token_cannot_be_replayed():
     reset_tokens.mark_used(token)
 
     with pytest.raises(InvalidResetTokenError):
-        use_case.execute(raw_token="raw-token", new_password="a-new-strong-password")
+        use_case.execute(raw_token="raw-token", new_password="a-new-strong-password1")
 
 
 def test_a_weak_new_password_is_rejected():
@@ -246,4 +246,4 @@ def test_a_breached_new_password_is_rejected():
     )
 
     with pytest.raises(PasswordCompromisedError):
-        use_case.execute(raw_token="raw-token", new_password="a-new-strong-password")
+        use_case.execute(raw_token="raw-token", new_password="a-new-strong-password1")

@@ -6,11 +6,10 @@ from app.auth.exceptions import (
     GoogleSignInNotConfiguredError,
     InvalidGoogleTokenError,
     PasswordCompromisedError,
-    WeakPasswordError,
 )
 from app.auth.hashing import hash_password
+from app.auth.password_policy import validate_password_policy
 from app.auth.password_strength import is_breached_password
-from app.auth.registration import MINIMUM_PASSWORD_LENGTH
 from app.auth.repository import UserAccountRepository, UserCredentialLookup
 from app.core.unit_of_work import UnitOfWork
 
@@ -91,8 +90,7 @@ class SetPasswordUseCase:
         self._is_breached = is_breached
 
     def execute(self, *, user_id: int, password: str) -> None:
-        if len(password) < MINIMUM_PASSWORD_LENGTH:
-            raise WeakPasswordError(minimum_length=MINIMUM_PASSWORD_LENGTH)
+        validate_password_policy(password)
 
         if self._is_breached(password):
             raise PasswordCompromisedError()

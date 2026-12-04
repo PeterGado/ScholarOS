@@ -23,6 +23,7 @@ from app.auth.exceptions import (
     InvalidSessionError,
     InvalidVerificationTokenError,
     PasswordCompromisedError,
+    PasswordMissingLetterOrNumberError,
     WeakPasswordError,
 )
 from app.core.exceptions import (
@@ -35,6 +36,12 @@ from app.email.exceptions import EmailSendError
 from app.modules.agent.domain.exceptions import (
     AgentAlreadyExistsForUserError,
     AgentNotFoundForUserError,
+)
+from app.modules.chapter.domain.exceptions import (
+    ChapterSectionNotFoundError,
+    EmptySectionContentError,
+    ProjectChaptersAlreadyExistError,
+    SectionContentTooLongError,
 )
 from app.modules.document.domain.exceptions import (
     DocumentCannotBeDeletedError,
@@ -49,6 +56,11 @@ from app.modules.document.domain.exceptions import (
     SourceSearchNotConfiguredError,
     TooManyResearchDocumentsError,
     WebPageFetchFailedError,
+)
+from app.modules.guide.domain.exceptions import (
+    DuplicateGuideVersionError,
+    GuideNotFoundError,
+    InvalidGuideError,
 )
 from app.modules.project.domain.exceptions import (
     InvalidProjectTitleError,
@@ -209,6 +221,13 @@ def register_exception_handlers(app: FastAPI) -> None:
     app.add_exception_handler(DuplicateWritingSegmentNameError, _handle_conflict)
     app.add_exception_handler(TooManyWritingSegmentsError, _handle_conflict)
     app.add_exception_handler(SegmentTemplateNotFoundError, _handle_not_found)
+    app.add_exception_handler(GuideNotFoundError, _handle_not_found)
+    app.add_exception_handler(InvalidGuideError, _handle_invalid_input)
+    app.add_exception_handler(DuplicateGuideVersionError, _handle_conflict)
+    app.add_exception_handler(ChapterSectionNotFoundError, _handle_not_found)
+    app.add_exception_handler(ProjectChaptersAlreadyExistError, _handle_conflict)
+    app.add_exception_handler(EmptySectionContentError, _handle_invalid_input)
+    app.add_exception_handler(SectionContentTooLongError, _handle_invalid_input)
     app.add_exception_handler(ConversationNotFoundError, _handle_not_found)
     app.add_exception_handler(ChatReplyWorkItemNotFoundError, _handle_not_found)
     app.add_exception_handler(ChatReplyCannotBeRetriedError, _handle_conflict)
@@ -218,6 +237,7 @@ def register_exception_handlers(app: FastAPI) -> None:
     app.add_exception_handler(InvalidSessionError, _handle_unauthorized)
     app.add_exception_handler(InvalidInviteCodeError, _handle_unauthorized)
     app.add_exception_handler(WeakPasswordError, _handle_invalid_input)
+    app.add_exception_handler(PasswordMissingLetterOrNumberError, _handle_invalid_input)
     app.add_exception_handler(PasswordCompromisedError, _handle_invalid_input)
     app.add_exception_handler(BotVerificationFailedError, _handle_invalid_input)
     app.add_exception_handler(InvalidGoogleTokenError, _handle_unauthorized)

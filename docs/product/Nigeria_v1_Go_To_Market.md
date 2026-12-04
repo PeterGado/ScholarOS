@@ -32,19 +32,19 @@ The commercial path is therefore **the informal supply side**, which already has
 
 The existing competitor is also the best customer. A centre near a campus handles 10–40 projects a season, charges ₦50,000–100,000, and is capacity-limited by how fast one person can type, format and chase references.
 
-**Pitch (30 seconds):** "You charge ₦60k a project. I can cut the writing and formatting to under an hour, with references checked and the department format already applied, so you take five times the clients with the same staff. ₦45k a month, 30 projects. First project free."
+**Pitch (30 seconds):** "You charge ₦60k a project. I can cut the writing and formatting to under an hour, with references checked and the department format already applied, so you take five times the clients with the same staff. ₦60k a month, ten projects — ₦35k for every desk that signs by June 30, 2027 (inclusive), no cap on how many. Chapters 4 and 5 stay yours: that's the part that needs real data. First project free."
 
 **Motion:**
 - List every centre within 3 km of 3 target campuses (walk the street; they cluster near gates and photocopy shops).
 - Demo on *their* laptop with a project from *their* backlog — never a canned sample.
 - Offer a paid pilot at ₦10,000 for 5 projects, then convert to the monthly plan.
-- Target: 10 paying desks within 60 days; 25 by day 120.
+- Target: 10 paying desks within 60 days; 25 by day 120. These are targets, not caps: the price sheet limits nothing, and the founding window runs through June 30, 2027 (inclusive).
 
 ### 3.2 Campus agents
 
 Final-year students, class reps, and the person everyone already pays to type assignments.
 
-**Terms:** 15% of a referred student's first payment, ₦500 per credit sold, monthly transfer, unique code, no upfront cost. Give them a one-page WhatsApp broadcast kit: three messages, two screenshots, one voice note.
+**Terms:** 15% of the first payment by a referred student or desk owner only — no per-credit fee or commission on a desk's students by virtue of the desk referral — paid monthly by transfer with balances under ₦1,000 rolling over, unique code, no upfront cost. Give them a one-page WhatsApp broadcast kit: three messages, two screenshots, one voice note.
 
 **Motion:** recruit 20 agents across 5 schools in the first month. Replace any agent with zero sales in 30 days.
 
@@ -91,7 +91,7 @@ Only after organic proves the pitch and one channel shows CAC < ₦2,000 per pay
 **Objections and answers:**
 - *"Is this AI? My school will catch me."* → You review and edit; we give you structure, references and formatting, plus a provenance page showing every source. No detector-evasion features exist in the product.
 - *"Will it sound like me?"* → Upload two of your past write-ups; the style profile is used on every draft.
-- *"₦25k is a lot."* → A writer charges ₦50k–100k and takes six weeks; this is half the price, same day, and you keep control of the argument.
+- *"₦7,500 is a lot."* → A writer charges ₦50k–100k and takes six weeks; this is 7–15% of that price, same day, and you keep control of the argument.
 - *"What if my department has a special format?"* → Pick your guide; if it is missing, send it and we add it within 48 hours.
 
 ---
@@ -100,18 +100,20 @@ Only after organic proves the pitch and one channel shows CAC < ₦2,000 per pay
 
 Budget assumes a ₦300,000/month test spend.
 
-**Weeks 1–2 — proof**
-- 20 desk demos, 5 paid pilots at ₦10,000.
-- Landing page + Paystack live; WhatsApp number live; free outline tool working.
-- 10 SEO pages; 3 TikToks; join 20 WhatsApp groups.
+**Weeks 1–5 — build and free confirmation (no selling)**
+- Ship the product proof (Build Plan Slices 4–6) and run the free-confirmation gate: 10 student chapters on their own topics, ≥6 accepted without help.
+- Landing page + free outline tool live; WhatsApp number live; 10 SEO pages; 3 TikToks; join 20 WhatsApp groups.
+- No demo and no pilot until a generated chapter opens in Word with a working TOC, verified references and ≤ ₦150 measured cost; no paid pilot until six of ten free chapters are accepted unaided.
 
-**Weeks 3–6 — first revenue**
+**Weeks 6–9 — first paid pilots and revenue**
+- Paystack live, switched on after the free-confirmation gate (Build Plan gates 1–3).
+- After Build Plan Gate 4 passes (Slice 2 and Slice 3 deployed, with the Postgres isolation test passing): 20 desk demos and 5 paid pilots at ₦10,000.
 - Convert pilots to desk plans (target 10).
 - Recruit 20 campus agents; weekly leaderboard in a broadcast group.
 - 3 TikToks/week; 2 format clinics/week; Nairaland posts.
 - Spend: ₦120k commissions, ₦80k ads test, ₦60k content, ₦40k support/airtime.
 
-**Weeks 7–12 — double down**
+**Weeks 10–12 — double down**
 - Kill the two worst channels; put 60% of budget into the best one.
 - Launch referral credit (₦1,000 per paying referral) and the ₦3,000 defence pack upsell.
 - Pre-season campaign for the next peak: topic picker + outline for students still choosing.
@@ -129,9 +131,9 @@ Budget assumes a ₦300,000/month test spend.
 | Landing or WhatsApp conversations | 3,000 | 10% click-through |
 | Free outlines | 600 | 20% of visitors |
 | Paid students | 180 | 30% of free users |
-| Revenue from students | ₦450,000 | ₦2,500 average |
-| Desk revenue | ₦225,000 | 5 desks × ₦45,000 |
-| **Total** | **₦675,000/month** | Blended CAC ≤ ₦1,500 |
+| Revenue from students | ₦945,000 | ₦5,250 average — 2.1 chapters at ₦2,500, the metric #3 floor, not one chapter |
+| Desk revenue | ₦350,000 | 10 desks × ₦35,000 founding rate |
+| **Total** | **₦1,295,000/month** | ₦1,545,000 at list (₦945,000 + 10 desks × ₦60,000); blended CAC ≈ ₦1,600 (₦300,000 test spend ÷ 190 paying accounts) |
 
 If desks convert faster than students (common in this market), the mix shifts and CAC falls — desks cost one demo, not one ad impression.
 
@@ -153,7 +155,9 @@ Only after the desk channel is profitable. The pitch is not "buy software"; it i
 
 ---
 
-## 9. First-30-days checklist
+## 9. First-30-selling-days checklist
+
+Start this checklist after Build Plan Gate 2 passes and no earlier than Week 6. The no-selling period in Weeks 1–5 remains in force; desk demos additionally require Gate 4, and paid pilots require Gate 3.
 
 - [ ] Landing page with the positioning line, three sample outputs, and Paystack checkout.
 - [ ] WhatsApp business number with the free-outline flow.

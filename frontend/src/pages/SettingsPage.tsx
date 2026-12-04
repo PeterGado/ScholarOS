@@ -186,7 +186,7 @@ export function SettingsPage() {
               >
                 <div className="space-y-1">
                   <Label htmlFor="new-password" className="text-xs text-muted-foreground">
-                    Choose a password (at least 12 characters)
+                    Choose a password (at least 8 characters, with a letter and a number)
                   </Label>
                   <Input
                     id="new-password"

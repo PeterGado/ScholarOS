@@ -11,9 +11,12 @@ from app.auth.exceptions import (
     EmailAlreadyInUseError,
     InvalidInviteCodeError,
     PasswordCompromisedError,
-    WeakPasswordError,
 )
 from app.auth.hashing import hash_password
+from app.auth.password_policy import (  # noqa: F401  (re-exported: the rule's home)
+    MINIMUM_PASSWORD_LENGTH,
+    validate_password_policy,
+)
 from app.auth.password_strength import is_breached_password
 from app.auth.repository import (
     UserAccountRepository,
@@ -23,12 +26,6 @@ from app.auth.repository import (
 from app.auth.service import AuthService
 from app.auth.username import derive_unique_username
 from app.core.unit_of_work import UnitOfWork
-
-MINIMUM_PASSWORD_LENGTH = 12
-"""Raised from ADR-011's original 8 (2026-10-06, external security review) - NIST 800-63B
-favors length over complexity rules, and registration is now open to the public, not just
-friend-testing.
-"""
 
 
 class RegisterUserUseCase:
@@ -98,8 +95,7 @@ class RegisterUserUseCase:
         ):
             raise BotVerificationFailedError()
 
-        if len(password) < MINIMUM_PASSWORD_LENGTH:
-            raise WeakPasswordError(minimum_length=MINIMUM_PASSWORD_LENGTH)
+        validate_password_policy(password)
 
         if self._is_breached(password):
             raise PasswordCompromisedError()

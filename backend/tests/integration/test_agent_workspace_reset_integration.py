@@ -17,12 +17,19 @@ from app.modules.agent.application.reset_workspace import ResetAgentWorkspaceUse
 from app.modules.agent.application.use_cases import CreateAgentWorkspaceUseCase
 from app.modules.agent.domain.exceptions import AgentNotFoundForUserError
 from app.modules.agent.infrastructure.repositories import SqlAlchemyAgentRepository
+from app.modules.chapter.application.chapters import StartProjectChaptersUseCase
+from app.modules.chapter.infrastructure.repositories import (
+    SqlAlchemyProjectChapterRepository,
+)
 from app.modules.document.infrastructure.models import (
     ResearchDocument as ResearchDocumentModel,
 )
 from app.modules.document.infrastructure.repositories import (
     SqlAlchemyDocumentRepository,
 )
+from app.modules.guide.application.guides import SeedGuidesUseCase
+from app.modules.guide.domain.seeds import SEEDED_GUIDES
+from app.modules.guide.infrastructure.repositories import SqlAlchemyGuideRepository
 from app.modules.knowledge.domain.enums import CreatedBy as KnowledgeCreatedBy
 from app.modules.knowledge.domain.enums import KnowledgeElementType
 from app.modules.knowledge.infrastructure.models import (
@@ -76,6 +83,11 @@ _COUNT_QUERIES = {
     "knowledge_elements": "SELECT COUNT(*) FROM knowledge_elements WHERE agent_id = :a",
     "knowledge_chunks": "SELECT COUNT(*) FROM knowledge_chunks WHERE agent_id = :a",
     "projects": "SELECT COUNT(*) FROM projects WHERE agent_id = :a",
+    "project_chapter": "SELECT COUNT(*) FROM project_chapter WHERE agent_id = :a",
+    "chapter_section": (
+        "SELECT COUNT(*) FROM chapter_section WHERE chapter_id IN "
+        "(SELECT chapter_id FROM project_chapter WHERE agent_id = :a)"
+    ),
     "research_documents": (
         "SELECT COUNT(*) FROM research_documents WHERE project_id IN "
         "(SELECT project_id FROM projects WHERE agent_id = :a)"
@@ -156,6 +168,12 @@ def _fully_populate_a_workspace(session, storage, *, username: str) -> tuple[int
         user_id=user.user_id, project_title="Thesis", project_topic="Topic"
     )
     agent_id = workspace.agent.agent_id
+
+    guides = SqlAlchemyGuideRepository(session)
+    SeedGuidesUseCase(guides, uow).execute()
+    StartProjectChaptersUseCase(
+        SqlAlchemyProjectChapterRepository(session), agents, guides, uow
+    ).execute(user_id=user.user_id, guide_slug=SEEDED_GUIDES[0].slug)
 
     # Knowledge: a processed research document with a real element/chunk/embedding/evidence link.
     document = ResearchDocumentModel(

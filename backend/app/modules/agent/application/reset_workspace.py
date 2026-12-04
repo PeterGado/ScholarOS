@@ -39,6 +39,8 @@ _DELETE_STATEMENTS = [
     "DELETE FROM conversations WHERE agent_id = :agent_id",
     "DELETE FROM research_documents WHERE project_id IN (SELECT project_id FROM projects WHERE agent_id = :agent_id)",
     "DELETE FROM projects WHERE agent_id = :agent_id",
+    "DELETE FROM chapter_section WHERE chapter_id IN (SELECT chapter_id FROM project_chapter WHERE agent_id = :agent_id)",
+    "DELETE FROM project_chapter WHERE agent_id = :agent_id",
     "DELETE FROM agents WHERE agent_id = :agent_id",
 ]
 """Not cleaned up here: Work Items referencing this agent's now-deleted documents by a string
@@ -52,9 +54,9 @@ fragility of string-matching payload_reference values to clean up proactively.
 
 class ResetAgentWorkspaceUseCase:
     """Permanently and irreversibly deletes everything in the authenticated user's Agent
-    Workspace - Project, research documents, extracted knowledge, writing profile and
-    characteristics, memory records and provenance, conversations and messages - and the
-    Agent row itself, so the user can go through onboarding again from a clean slate
+    Workspace - Project, research documents, extracted knowledge, chapter structures, writing
+    profile and characteristics, memory records and provenance, conversations and messages -
+    and the Agent row itself, so the user can go through onboarding again from a clean slate
     (`AgentRepository.get_by_user_id` returns `None` afterward, exactly the "no workspace yet"
     state `POST /agents` already requires).
 

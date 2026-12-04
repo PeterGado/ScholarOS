@@ -78,11 +78,11 @@ describe("RegisterPage", () => {
     expect(await screen.findByText(/google sign-in isn't loading/i)).toBeInTheDocument();
 
     await user.type(screen.getByLabelText("Email"), "new-researcher@example.com");
-    await user.type(screen.getByLabelText("Password"), "a-real-password");
+    await user.type(screen.getByLabelText("Password"), "a-real-password1");
     await user.click(screen.getByRole("button", { name: "Create account" }));
 
     await waitFor(() =>
-      expect(authApi.register).toHaveBeenCalledWith("new-researcher@example.com", "a-real-password", null, ""),
+      expect(authApi.register).toHaveBeenCalledWith("new-researcher@example.com", "a-real-password1", null, ""),
     );
   });
 
@@ -92,11 +92,25 @@ describe("RegisterPage", () => {
     renderRegisterPage();
 
     await user.type(screen.getByLabelText("Email"), "new-researcher@example.com");
-    await user.type(screen.getByLabelText("Password"), "a-real-password");
+    await user.type(screen.getByLabelText("Password"), "a-real-password1");
     await user.click(screen.getByRole("button", { name: "Create account" }));
 
     await waitFor(() =>
-      expect(authApi.register).toHaveBeenCalledWith("new-researcher@example.com", "a-real-password", null, ""),
+      expect(authApi.register).toHaveBeenCalledWith("new-researcher@example.com", "a-real-password1", null, ""),
+    );
+  });
+
+  it("accepts passwords containing Unicode letters", async () => {
+    vi.mocked(authApi.register).mockResolvedValue({ access_token: "token-123", token_type: "bearer" });
+    const user = userEvent.setup();
+    renderRegisterPage();
+
+    await user.type(screen.getByLabelText("Email"), "new-researcher@example.com");
+    await user.type(screen.getByLabelText("Password"), "pässword1");
+    await user.click(screen.getByRole("button", { name: "Create account" }));
+
+    await waitFor(() =>
+      expect(authApi.register).toHaveBeenCalledWith("new-researcher@example.com", "pässword1", null, ""),
     );
   });
 
@@ -112,12 +126,12 @@ describe("RegisterPage", () => {
     await waitFor(() => expect(authApi.loginWithGoogle).toHaveBeenCalledWith("fake-google-id-token", "beta-invite"));
 
     await user.type(screen.getByLabelText("Email"), "new-researcher@example.com");
-    await user.type(screen.getByLabelText("Password"), "a-real-password");
+    await user.type(screen.getByLabelText("Password"), "a-real-password1");
     await user.click(screen.getByRole("button", { name: "Create account" }));
     await waitFor(() =>
       expect(authApi.register).toHaveBeenCalledWith(
         "new-researcher@example.com",
-        "a-real-password",
+        "a-real-password1",
         null,
         "beta-invite",
       ),
@@ -130,7 +144,7 @@ describe("RegisterPage", () => {
     renderRegisterPage();
 
     await user.type(screen.getByLabelText("Email"), "taken@example.com");
-    await user.type(screen.getByLabelText("Password"), "a-real-password");
+    await user.type(screen.getByLabelText("Password"), "a-real-password1");
     await user.click(screen.getByRole("button", { name: "Create account" }));
 
     // The mocked rejection is a plain Error, not an ApiError instance, so the component falls

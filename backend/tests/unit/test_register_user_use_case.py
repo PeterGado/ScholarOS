@@ -10,6 +10,7 @@ from app.auth.exceptions import (
     EmailAlreadyInUseError,
     InvalidInviteCodeError,
     PasswordCompromisedError,
+    PasswordMissingLetterOrNumberError,
     WeakPasswordError,
 )
 from app.auth.hashing import hash_password, verify_password
@@ -164,18 +165,18 @@ def _build_use_case(
 def test_registering_a_new_user_returns_a_usable_session_token():
     use_case, lookup, _ = _build_use_case()
 
-    token = use_case.execute(email="new-researcher@example.com", password="a-real-password", invite_code=None)
+    token = use_case.execute(email="new-researcher@example.com", password="a-real-password1", invite_code=None)
 
     assert isinstance(token, str) and token
     created = lookup.get_by_email("new-researcher@example.com")
     assert created is not None
-    assert verify_password("a-real-password", created.password_hash)
+    assert verify_password("a-real-password1", created.password_hash)
 
 
 def test_registration_derives_a_username_from_the_email_local_part():
     use_case, lookup, _ = _build_use_case()
 
-    use_case.execute(email="new-researcher@example.com", password="a-real-password", invite_code=None)
+    use_case.execute(email="new-researcher@example.com", password="a-real-password1", invite_code=None)
 
     created = lookup.get_by_email("new-researcher@example.com")
     assert created.username == "new-researcher"
@@ -185,7 +186,7 @@ def test_registration_derives_a_non_colliding_username_when_the_local_part_is_ta
     existing = FakeUserCredential(user_id=1, username="new-researcher", password_hash=hash_password("whatever123"))
     use_case, lookup, _ = _build_use_case(existing_users=[existing])
 
-    use_case.execute(email="new-researcher@example.com", password="a-real-password", invite_code=None)
+    use_case.execute(email="new-researcher@example.com", password="a-real-password1", invite_code=None)
 
     created = lookup.get_by_email("new-researcher@example.com")
     assert created.username == "new-researcher2"
@@ -194,7 +195,7 @@ def test_registration_derives_a_non_colliding_username_when_the_local_part_is_ta
 def test_a_new_password_account_starts_out_unverified():
     use_case, lookup, _ = _build_use_case()
 
-    use_case.execute(email="new-researcher@example.com", password="a-real-password", invite_code=None)
+    use_case.execute(email="new-researcher@example.com", password="a-real-password1", invite_code=None)
 
     created = lookup.get_by_email("new-researcher@example.com")
     assert created.email_verified is False
@@ -207,7 +208,7 @@ def test_registering_an_already_registered_email_is_rejected():
     use_case, _, _ = _build_use_case(existing_users=[existing])
 
     with pytest.raises(EmailAlreadyInUseError):
-        use_case.execute(email="taken@example.com", password="a-real-password", invite_code=None)
+        use_case.execute(email="taken@example.com", password="a-real-password1", invite_code=None)
 
 
 def test_a_recently_squatted_unverified_email_is_still_rejected():
@@ -224,7 +225,7 @@ def test_a_recently_squatted_unverified_email_is_still_rejected():
     use_case, _, _ = _build_use_case(existing_users=[squatter])
 
     with pytest.raises(EmailAlreadyInUseError):
-        use_case.execute(email="victim@example.com", password="a-real-password", invite_code=None)
+        use_case.execute(email="victim@example.com", password="a-real-password1", invite_code=None)
 
 
 def test_a_verified_email_is_never_reclaimed_no_matter_how_old():
@@ -239,7 +240,7 @@ def test_a_verified_email_is_never_reclaimed_no_matter_how_old():
     use_case, _, _ = _build_use_case(existing_users=[old_but_verified])
 
     with pytest.raises(EmailAlreadyInUseError):
-        use_case.execute(email="owner@example.com", password="a-real-password", invite_code=None)
+        use_case.execute(email="owner@example.com", password="a-real-password1", invite_code=None)
 
 
 def test_an_abandoned_unverified_email_claim_past_the_ttl_is_reclaimed():
@@ -257,7 +258,7 @@ def test_an_abandoned_unverified_email_claim_past_the_ttl_is_reclaimed():
         existing_users=[squatter], unverified_email_reap_after_hours=48
     )
 
-    token = use_case.execute(email="victim@example.com", password="a-real-password", invite_code=None)
+    token = use_case.execute(email="victim@example.com", password="a-real-password1", invite_code=None)
 
     assert isinstance(token, str) and token
     # The real registration now owns the email.
@@ -283,7 +284,7 @@ def test_reclaim_is_skipped_entirely_when_no_user_accounts_repository_is_wired()
     use_case, _, _ = _build_use_case(existing_users=[squatter], wire_user_accounts=False)
 
     with pytest.raises(EmailAlreadyInUseError):
-        use_case.execute(email="victim@example.com", password="a-real-password", invite_code=None)
+        use_case.execute(email="victim@example.com", password="a-real-password1", invite_code=None)
 
 
 def test_a_password_shorter_than_the_minimum_is_rejected():
@@ -295,11 +296,33 @@ def test_a_password_shorter_than_the_minimum_is_rejected():
     assert lookup.get_by_email("new-researcher@example.com") is None  # nothing was created
 
 
+def test_a_password_without_a_number_is_rejected():
+    use_case, _, _ = _build_use_case()
+
+    with pytest.raises(PasswordMissingLetterOrNumberError):
+        use_case.execute(
+            email="new-researcher@example.com",
+            password="onlyletters",
+            invite_code=None,
+        )
+
+
+def test_a_password_without_a_letter_is_rejected():
+    use_case, _, _ = _build_use_case()
+
+    with pytest.raises(PasswordMissingLetterOrNumberError):
+        use_case.execute(
+            email="new-researcher@example.com",
+            password="1234567890",
+            invite_code=None,
+        )
+
+
 def test_a_password_at_exactly_the_minimum_length_succeeds():
     use_case, _, _ = _build_use_case()
 
     token = use_case.execute(
-        email="new-researcher@example.com", password="a" * MINIMUM_PASSWORD_LENGTH, invite_code=None
+        email="new-researcher@example.com", password="a" * (MINIMUM_PASSWORD_LENGTH - 1) + "1", invite_code=None
     )
 
     assert isinstance(token, str) and token
@@ -309,7 +332,7 @@ def test_a_breached_password_is_rejected():
     use_case, lookup, _ = _build_use_case(is_breached=lambda password: True)
 
     with pytest.raises(PasswordCompromisedError):
-        use_case.execute(email="new-researcher@example.com", password="a-real-password", invite_code=None)
+        use_case.execute(email="new-researcher@example.com", password="a-real-password1", invite_code=None)
 
     assert lookup.get_by_email("new-researcher@example.com") is None  # nothing was created
 
@@ -323,7 +346,7 @@ def test_turnstile_unconfigured_skips_verification_entirely():
     )
 
     token = use_case.execute(
-        email="new-researcher@example.com", password="a-real-password", invite_code=None, turnstile_token=None
+        email="new-researcher@example.com", password="a-real-password1", invite_code=None, turnstile_token=None
     )
 
     assert isinstance(token, str) and token
@@ -337,7 +360,7 @@ def test_turnstile_configured_and_token_valid_succeeds():
 
     token = use_case.execute(
         email="new-researcher@example.com",
-        password="a-real-password",
+        password="a-real-password1",
         invite_code=None,
         turnstile_token="good-token",
     )
@@ -353,7 +376,7 @@ def test_turnstile_configured_and_token_invalid_is_rejected():
     with pytest.raises(BotVerificationFailedError):
         use_case.execute(
             email="new-researcher@example.com",
-            password="a-real-password",
+            password="a-real-password1",
             invite_code=None,
             turnstile_token="bad-token",
         )
@@ -368,7 +391,7 @@ def test_turnstile_configured_and_token_missing_is_rejected():
 
     with pytest.raises(BotVerificationFailedError):
         use_case.execute(
-            email="new-researcher@example.com", password="a-real-password", invite_code=None, turnstile_token=None
+            email="new-researcher@example.com", password="a-real-password1", invite_code=None, turnstile_token=None
         )
 
     assert lookup.get_by_email("new-researcher@example.com") is None
@@ -377,7 +400,7 @@ def test_turnstile_configured_and_token_missing_is_rejected():
 def test_registration_with_no_invite_code_configured_ignores_a_supplied_code():
     use_case, lookup, _ = _build_use_case(required_invite_code=None)
 
-    use_case.execute(email="new-researcher@example.com", password="a-real-password", invite_code="anything-at-all")
+    use_case.execute(email="new-researcher@example.com", password="a-real-password1", invite_code="anything-at-all")
 
     assert lookup.get_by_email("new-researcher@example.com") is not None
 
@@ -385,7 +408,7 @@ def test_registration_with_no_invite_code_configured_ignores_a_supplied_code():
 def test_registration_with_no_invite_code_configured_works_with_none_supplied():
     use_case, lookup, _ = _build_use_case(required_invite_code=None)
 
-    use_case.execute(email="new-researcher@example.com", password="a-real-password", invite_code=None)
+    use_case.execute(email="new-researcher@example.com", password="a-real-password1", invite_code=None)
 
     assert lookup.get_by_email("new-researcher@example.com") is not None
 
@@ -394,9 +417,9 @@ def test_registration_with_a_configured_invite_code_requires_a_matching_one():
     use_case, lookup, _ = _build_use_case(required_invite_code="friends-2026")
 
     with pytest.raises(InvalidInviteCodeError):
-        use_case.execute(email="new-researcher@example.com", password="a-real-password", invite_code="wrong-code")
+        use_case.execute(email="new-researcher@example.com", password="a-real-password1", invite_code="wrong-code")
     with pytest.raises(InvalidInviteCodeError):
-        use_case.execute(email="new-researcher@example.com", password="a-real-password", invite_code=None)
+        use_case.execute(email="new-researcher@example.com", password="a-real-password1", invite_code=None)
 
     assert lookup.get_by_email("new-researcher@example.com") is None  # neither attempt created anything
 
@@ -404,7 +427,7 @@ def test_registration_with_a_configured_invite_code_requires_a_matching_one():
 def test_registration_with_the_correct_invite_code_succeeds():
     use_case, lookup, _ = _build_use_case(required_invite_code="friends-2026")
 
-    use_case.execute(email="new-researcher@example.com", password="a-real-password", invite_code="friends-2026")
+    use_case.execute(email="new-researcher@example.com", password="a-real-password1", invite_code="friends-2026")
 
     assert lookup.get_by_email("new-researcher@example.com") is not None
 
@@ -417,4 +440,4 @@ def test_a_race_on_email_uniqueness_is_translated_to_the_same_domain_error():
     use_case, _, _ = _build_use_case(raise_integrity_error=True)
 
     with pytest.raises(EmailAlreadyInUseError):
-        use_case.execute(email="new-researcher@example.com", password="a-real-password", invite_code=None)
+        use_case.execute(email="new-researcher@example.com", password="a-real-password1", invite_code=None)

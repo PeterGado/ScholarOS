@@ -155,7 +155,7 @@ def test_each_authenticated_user_gets_its_own_rate_limit(client, auth_headers):
 
     # A different user, from the very same client IP - must not inherit the exhausted budget.
     register_response = client.post(
-        "/auth/register", json={"email": "second-researcher@example.com", "password": "a-real-password"}
+        "/auth/register", json={"email": "second-researcher@example.com", "password": "a-real-password1"}
     )
     assert register_response.status_code == 201
     other_headers = {"Authorization": f"Bearer {register_response.json()['access_token']}"}

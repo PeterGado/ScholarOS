@@ -40,6 +40,15 @@ class WeakPasswordError(AuthDomainError):
         self.minimum_length = minimum_length
 
 
+class PasswordMissingLetterOrNumberError(AuthDomainError):
+    """Raised when a password meets the length rule but does not contain both a letter and a
+    number (2026-12-04, app.auth.password_policy). Never includes the offending password.
+    """
+
+    def __init__(self) -> None:
+        super().__init__("Password must contain at least one letter and one number.")
+
+
 class PasswordCompromisedError(AuthDomainError):
     """Raised by registration and password reset (2026-10-06, external security review) when
     the supplied password appears in a known data breach corpus - checked via HIBP's

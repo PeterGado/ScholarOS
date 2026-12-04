@@ -5,11 +5,10 @@ from datetime import UTC, datetime, timedelta
 from app.auth.exceptions import (
     InvalidResetTokenError,
     PasswordCompromisedError,
-    WeakPasswordError,
 )
 from app.auth.hashing import hash_password
+from app.auth.password_policy import validate_password_policy
 from app.auth.password_strength import is_breached_password
-from app.auth.registration import MINIMUM_PASSWORD_LENGTH
 from app.auth.repository import (
     AuthSessionRepository,
     PasswordResetTokenRepository,
@@ -117,8 +116,7 @@ class ConfirmPasswordResetUseCase:
         self._is_breached = is_breached
 
     def execute(self, *, raw_token: str, new_password: str) -> None:
-        if len(new_password) < MINIMUM_PASSWORD_LENGTH:
-            raise WeakPasswordError(minimum_length=MINIMUM_PASSWORD_LENGTH)
+        validate_password_policy(new_password)
 
         if self._is_breached(new_password):
             raise PasswordCompromisedError()

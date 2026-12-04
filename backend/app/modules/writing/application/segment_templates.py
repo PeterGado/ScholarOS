@@ -1,5 +1,8 @@
 from dataclasses import dataclass, field
 
+from app.modules.guide.application.guides import list_visible_guides
+from app.modules.guide.domain.entities import GuideDefinition
+from app.modules.guide.domain.repositories import GuideRepository
 from app.modules.writing.application.segments import CreateWritingSegmentUseCase
 from app.modules.writing.domain.entities import WritingSegment
 from app.modules.writing.domain.exceptions import (
@@ -8,19 +11,51 @@ from app.modules.writing.domain.exceptions import (
     TooManyWritingSegmentsError,
 )
 from app.modules.writing.domain.segment_templates import (
-    SEGMENT_TEMPLATES,
     SegmentTemplate,
-    get_segment_template,
+    SegmentTemplateEntry,
 )
+
+__all__ = [
+    "ApplySegmentTemplateResult",
+    "ApplySegmentTemplateUseCase",
+    "ListSegmentTemplatesUseCase",
+]
+
+
+def _to_template(guide: GuideDefinition) -> SegmentTemplate:
+    """Projection, not a copy: a guide's rules in chapter order, then rule order - the exact
+    order the old hard-coded FELC template listed them, so applying a template still
+    creates the same sequence of segments it always did.
+    """
+    return SegmentTemplate(
+        template_id=guide.slug,
+        name=guide.name,
+        description=guide.description,
+        entries=tuple(
+            SegmentTemplateEntry(name=rule.name, instructions=rule.instructions)
+            for chapter_number, _ in sorted(guide.chapter_titles)
+            for rule in guide.rules_for_chapter(chapter_number)
+        ),
+    )
 
 
 class ListSegmentTemplatesUseCase:
-    """Returns every built-in Segment Template (2026-10-02) - static reference data, not
-    user-scoped, so this needs no repository at all.
+    """Lists the guide catalogue as segment templates (2026-12-04).
+
+    Single source: the FELC format used to be hard-coded here as well as seeded in the
+    guide catalogue, so the two could drift. `template_id` is a guide slug, and a guide the
+    caller imported is listed for the caller only - the same visibility the catalogue itself
+    enforces.
     """
 
-    def execute(self) -> tuple[SegmentTemplate, ...]:
-        return SEGMENT_TEMPLATES
+    def __init__(self, guide_repository: GuideRepository) -> None:
+        self._guides = guide_repository
+
+    def execute(self, *, user_id: int) -> tuple[SegmentTemplate, ...]:
+        return tuple(
+            _to_template(guide)
+            for guide in list_visible_guides(self._guides, user_id=user_id)
+        )
 
 
 @dataclass
@@ -37,22 +72,31 @@ class ApplySegmentTemplateResult:
 
 
 class ApplySegmentTemplateUseCase:
-    """Creates the Writing Segments a built-in template defines, on the caller's own Agent
-    (2026-10-02). Composes CreateWritingSegmentUseCase rather than duplicating its validation,
+    """Creates the Writing Segments a guide defines, on the caller's own Agent.
+
+    Composes CreateWritingSegmentUseCase rather than duplicating its validation,
     duplicate-name, and segment-cap logic - the only thing this use case adds is tolerance:
     applying a template is expected to be re-runnable (after a reset, or on top of segments the
     user already created by hand), so a per-entry DuplicateWritingSegmentNameError is caught and
-    the entry is reported as skipped instead of aborting the whole batch, the way a single
-    CreateWritingSegmentUseCase.execute() call correctly would on its own.
+    the entry is reported as skipped instead of aborting the whole batch.
     """
 
-    def __init__(self, create_segment_use_case: CreateWritingSegmentUseCase) -> None:
+    def __init__(
+        self,
+        create_segment_use_case: CreateWritingSegmentUseCase,
+        guide_repository: GuideRepository,
+    ) -> None:
         self._create_segment = create_segment_use_case
+        self._guides = guide_repository
 
     def execute(self, *, user_id: int, template_id: str) -> ApplySegmentTemplateResult:
-        template = get_segment_template(template_id)
-        if template is None:
+        guide = self._guides.get_latest(template_id)
+        if guide is None or (
+            guide.created_by_user_id is not None
+            and guide.created_by_user_id != user_id
+        ):
             raise SegmentTemplateNotFoundError(template_id=template_id)
+        template = _to_template(guide)
 
         result = ApplySegmentTemplateResult()
         for entry in template.entries:
